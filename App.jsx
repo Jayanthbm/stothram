@@ -11,6 +11,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import ListScreen from './src/screens/ListScreen';
 import ReaderScreen from './src/screens/ReaderScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
+import AdmobBanner from './src/components/AdmobBanner';
 
 // Constants & Utilities
 import { SCREEN_NAMES } from './src/utils/constants';
@@ -68,6 +69,7 @@ function AppContent() {
             component={SettingsScreen}
           />
         </Stack.Navigator>
+        <AdmobBanner />
       </SafeAreaView>
     </NavigationContainer>
   );

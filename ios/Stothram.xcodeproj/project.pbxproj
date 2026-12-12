@@ -8,31 +8,19 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* StothramTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* StothramTests.m */; };
-		09B0FB45A3F67AEC3CACFEFF /* libPods-Stothram.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 32940EA9326DFE3BA440F7CD /* libPods-Stothram.a */; };
-		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
-		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		5EBEDD4D2B67F07400303C6F /* AntDesign.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD4C2B67F07400303C6F /* AntDesign.ttf */; };
-		5EBEDD4E2B67F07400303C6F /* AntDesign.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD4C2B67F07400303C6F /* AntDesign.ttf */; };
-		5EBEDD502B67F08300303C6F /* Feather.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD4F2B67F08300303C6F /* Feather.ttf */; };
-		5EBEDD512B67F08300303C6F /* Feather.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD4F2B67F08300303C6F /* Feather.ttf */; };
-		5EBEDD532B67F09100303C6F /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD522B67F09100303C6F /* FontAwesome.ttf */; };
-		5EBEDD542B67F09100303C6F /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD522B67F09100303C6F /* FontAwesome.ttf */; };
-		5EBEDD562B67F09F00303C6F /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD552B67F09F00303C6F /* MaterialCommunityIcons.ttf */; };
-		5EBEDD572B67F0A000303C6F /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5EBEDD552B67F09F00303C6F /* MaterialCommunityIcons.ttf */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		AFC5986B3D77F1C2D32B8C10 /* libPods-Stothram-StothramTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9926B8BC335D81EFE15D025F /* libPods-Stothram-StothramTests.a */; };
 		10D0BDA52E184FB2A8E09994 /* NotoSerif.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F687FA07ECF84266AD8C1B94 /* NotoSerif.ttf */; };
+		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		3328F9FC0D7F4775A918DF0D /* brhknde.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0741514BDDDF4820AAEB62DD /* brhknde.ttf */; };
+		494CDF12F3CAE984F6476E50 /* libPods-Stothram.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B0E91812F517715C7131D4AD /* libPods-Stothram.a */; };
+		5F1A2B3C4D5E6F708192A3B6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1A2B3C4D5E6F708192A3B4 /* AppDelegate.swift */; };
+		5F1A2B3C4D5E6F708192A3B7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1A2B3C4D5E6F708192A3B5 /* SceneDelegate.swift */; };
+		5F1A2B3C4D5E6F708192A3C1 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F1A2B3C4D5E6F708192A3C0 /* AVFoundation.framework */; };
+		6BB5ACAC603BC03011B8F2AC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F0BBF32C4F826C13F3E99B9F /* PrivacyInfo.xcprivacy */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		BDCC506F85DF49829B1A7DE3 /* NotoSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E1CD968648764D3587573149 /* NotoSans.ttf */; };
-		6838352D6FEF461AB485836E /* NudiVedicBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A27F427684C74291B8106DFC /* NudiVedicBold.ttf */; };
-		1D7BF0D63BE041AFA4685A64 /* NudiVedicBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A27F427684C74291B8106DFC /* NudiVedicBold.ttf */; };
-		2BE61BAD51BF4B789ACA2B87 /* NudiParijatha.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7C16D9A79DBF469284EED778 /* NudiParijatha.ttf */; };
-		C681E2EB939E49E1B4BF57E4 /* NudiParijatha.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7C16D9A79DBF469284EED778 /* NudiParijatha.ttf */; };
-		436F9188632B45D2B6A09651 /* NiudiVedic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 11DFA2F08C1141AC82058FA3 /* NiudiVedic.ttf */; };
-		0162AC06C3DE4CB3923AFB78 /* NiudiVedic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 11DFA2F08C1141AC82058FA3 /* NiudiVedic.ttf */; };
-		E8D825607D3440C0A097D50E /* NudiParijathaBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */; };
 		E0624068D0F64EBCBFB09399 /* NudiParijathaBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */; };
+		E2BC7E43E57758799A24E442 /* libPods-Stothram-StothramTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A4431FC488B5C4D9D119478C /* libPods-Stothram-StothramTests.a */; };
+		E8D825607D3440C0A097D50E /* NudiParijathaBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,31 +37,25 @@
 		00E356EE1AD99517003FC87E /* StothramTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StothramTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* StothramTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StothramTests.m; sourceTree = "<group>"; };
+		0741514BDDDF4820AAEB62DD /* brhknde.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = brhknde.ttf; path = ../src/assets/fonts/brhknde.ttf; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Stothram.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Stothram.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = Stothram/AppDelegate.h; sourceTree = "<group>"; };
-		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = Stothram/AppDelegate.mm; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Stothram/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Stothram/Info.plist; sourceTree = "<group>"; };
-		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Stothram/main.m; sourceTree = "<group>"; };
-		29B016136BFDC4CC80F397C1 /* Pods-Stothram.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram.release.xcconfig"; path = "Target Support Files/Pods-Stothram/Pods-Stothram.release.xcconfig"; sourceTree = "<group>"; };
-		32940EA9326DFE3BA440F7CD /* libPods-Stothram.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Stothram.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		56663478EE5FF03CF9F9A922 /* Pods-Stothram-StothramTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram-StothramTests.release.xcconfig"; path = "Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests.release.xcconfig"; sourceTree = "<group>"; };
-		5E95B49127B3B5AF2258815D /* Pods-Stothram.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram.debug.xcconfig"; path = "Target Support Files/Pods-Stothram/Pods-Stothram.debug.xcconfig"; sourceTree = "<group>"; };
-		5EBEDD4C2B67F07400303C6F /* AntDesign.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = AntDesign.ttf; path = "../node_modules/react-native-vector-icons/Fonts/AntDesign.ttf"; sourceTree = "<group>"; };
-		5EBEDD4F2B67F08300303C6F /* Feather.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Feather.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Feather.ttf"; sourceTree = "<group>"; };
-		5EBEDD522B67F09100303C6F /* FontAwesome.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = FontAwesome.ttf; path = "../node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf"; sourceTree = "<group>"; };
-		5EBEDD552B67F09F00303C6F /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = MaterialCommunityIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; };
+		1E04EA41C333EBC15A965C91 /* Pods-Stothram.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram.release.xcconfig"; path = "Target Support Files/Pods-Stothram/Pods-Stothram.release.xcconfig"; sourceTree = "<group>"; };
+		3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NudiParijathaBold.ttf; path = ../src/assets/fonts/NudiParijathaBold.ttf; sourceTree = "<group>"; };
+		4AB3AE7ADF587C8EFBAD6872 /* Pods-Stothram-StothramTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram-StothramTests.release.xcconfig"; path = "Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests.release.xcconfig"; sourceTree = "<group>"; };
+		4C93F882F77E327F815DD17F /* Pods-Stothram-StothramTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram-StothramTests.debug.xcconfig"; path = "Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests.debug.xcconfig"; sourceTree = "<group>"; };
+		5F1A2B3C4D5E6F708192A3B4 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Stothram/AppDelegate.swift; sourceTree = "<group>"; };
+		5F1A2B3C4D5E6F708192A3B5 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = Stothram/SceneDelegate.swift; sourceTree = "<group>"; };
+		5F1A2B3C4D5E6F708192A3C0 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Stothram/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		9926B8BC335D81EFE15D025F /* libPods-Stothram-StothramTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Stothram-StothramTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		9B0D2B738A028265EC22E013 /* Pods-Stothram-StothramTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram-StothramTests.debug.xcconfig"; path = "Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests.debug.xcconfig"; sourceTree = "<group>"; };
+		A4431FC488B5C4D9D119478C /* libPods-Stothram-StothramTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Stothram-StothramTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0E91812F517715C7131D4AD /* libPods-Stothram.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Stothram.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1CD968648764D3587573149 /* NotoSans.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NotoSans.ttf; path = ../src/assets/fonts/NotoSans.ttf; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F687FA07ECF84266AD8C1B94 /* NotoSerif.ttf */ = {isa = PBXFileReference; name = "NotoSerif.ttf"; path = "../src/assets/fonts/NotoSerif.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		0741514BDDDF4820AAEB62DD /* brhknde.ttf */ = {isa = PBXFileReference; name = "brhknde.ttf"; path = "../src/assets/fonts/brhknde.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		E1CD968648764D3587573149 /* NotoSans.ttf */ = {isa = PBXFileReference; name = "NotoSans.ttf"; path = "../src/assets/fonts/NotoSans.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A27F427684C74291B8106DFC /* NudiVedicBold.ttf */ = {isa = PBXFileReference; name = "NudiVedicBold.ttf"; path = "../src/assets/fonts/NudiVedicBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		7C16D9A79DBF469284EED778 /* NudiParijatha.ttf */ = {isa = PBXFileReference; name = "NudiParijatha.ttf"; path = "../src/assets/fonts/NudiParijatha.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		11DFA2F08C1141AC82058FA3 /* NiudiVedic.ttf */ = {isa = PBXFileReference; name = "NiudiVedic.ttf"; path = "../src/assets/fonts/NiudiVedic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */ = {isa = PBXFileReference; name = "NudiParijathaBold.ttf"; path = "../src/assets/fonts/NudiParijathaBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F0BBF32C4F826C13F3E99B9F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Stothram/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F687FA07ECF84266AD8C1B94 /* NotoSerif.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NotoSerif.ttf; path = ../src/assets/fonts/NotoSerif.ttf; sourceTree = "<group>"; };
+		FAB78B01C6900AAE74735990 /* Pods-Stothram.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram.debug.xcconfig"; path = "Target Support Files/Pods-Stothram/Pods-Stothram.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,7 +63,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AFC5986B3D77F1C2D32B8C10 /* libPods-Stothram-StothramTests.a in Frameworks */,
+				E2BC7E43E57758799A24E442 /* libPods-Stothram-StothramTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,7 +71,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				09B0FB45A3F67AEC3CACFEFF /* libPods-Stothram.a in Frameworks */,
+				494CDF12F3CAE984F6476E50 /* libPods-Stothram.a in Frameworks */,
+				5F1A2B3C4D5E6F708192A3C1 /* AVFoundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -117,22 +100,34 @@
 			isa = PBXGroup;
 			children = (
 				5EBEDD4B2B67F04600303C6F /* Fonts */,
-				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
-				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
+				5F1A2B3C4D5E6F708192A3B4 /* AppDelegate.swift */,
+				5F1A2B3C4D5E6F708192A3B5 /* SceneDelegate.swift */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
-				13B07FB71A68108700A75B9A /* main.m */,
+				F0BBF32C4F826C13F3E99B9F /* PrivacyInfo.xcprivacy */,
 			);
 			name = Stothram;
+			sourceTree = "<group>";
+		};
+		283E8A8FE83B43A69F26F1EE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F687FA07ECF84266AD8C1B94 /* NotoSerif.ttf */,
+				0741514BDDDF4820AAEB62DD /* brhknde.ttf */,
+				E1CD968648764D3587573149 /* NotoSans.ttf */,
+				3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */,
+			);
+			name = Resources;
+			path = "";
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				32940EA9326DFE3BA440F7CD /* libPods-Stothram.a */,
-				9926B8BC335D81EFE15D025F /* libPods-Stothram-StothramTests.a */,
+				B0E91812F517715C7131D4AD /* libPods-Stothram.a */,
+				A4431FC488B5C4D9D119478C /* libPods-Stothram-StothramTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -140,10 +135,6 @@
 		5EBEDD4B2B67F04600303C6F /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				5EBEDD552B67F09F00303C6F /* MaterialCommunityIcons.ttf */,
-				5EBEDD522B67F09100303C6F /* FontAwesome.ttf */,
-				5EBEDD4F2B67F08300303C6F /* Feather.ttf */,
-				5EBEDD4C2B67F07400303C6F /* AntDesign.ttf */,
 			);
 			name = Fonts;
 			sourceTree = "<group>";
@@ -183,28 +174,13 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				5E95B49127B3B5AF2258815D /* Pods-Stothram.debug.xcconfig */,
-				29B016136BFDC4CC80F397C1 /* Pods-Stothram.release.xcconfig */,
-				9B0D2B738A028265EC22E013 /* Pods-Stothram-StothramTests.debug.xcconfig */,
-				56663478EE5FF03CF9F9A922 /* Pods-Stothram-StothramTests.release.xcconfig */,
+				FAB78B01C6900AAE74735990 /* Pods-Stothram.debug.xcconfig */,
+				1E04EA41C333EBC15A965C91 /* Pods-Stothram.release.xcconfig */,
+				4C93F882F77E327F815DD17F /* Pods-Stothram-StothramTests.debug.xcconfig */,
+				4AB3AE7ADF587C8EFBAD6872 /* Pods-Stothram-StothramTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
-		};
-		283E8A8FE83B43A69F26F1EE /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				F687FA07ECF84266AD8C1B94 /* NotoSerif.ttf */,
-				0741514BDDDF4820AAEB62DD /* brhknde.ttf */,
-				E1CD968648764D3587573149 /* NotoSans.ttf */,
-				A27F427684C74291B8106DFC /* NudiVedicBold.ttf */,
-				7C16D9A79DBF469284EED778 /* NudiParijatha.ttf */,
-				11DFA2F08C1141AC82058FA3 /* NiudiVedic.ttf */,
-				3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
 		};
 /* End PBXGroup section */
 
@@ -213,12 +189,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "StothramTests" */;
 			buildPhases = (
-				4FB8C52A30C31A27A41E02AB /* [CP] Check Pods Manifest.lock */,
+				4EB45B411DAAE7FDC63F5C64 /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
-				7FE5FE5F77C81540FC6A5C8A /* [CP] Embed Pods Frameworks */,
-				46C2E1F88BC410750C099F10 /* [CP] Copy Pods Resources */,
+				40B5DA8822F17452B006A6B4 /* [CP] Embed Pods Frameworks */,
+				5D60990856FAEC62B429387D /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -234,13 +210,14 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Stothram" */;
 			buildPhases = (
-				5BDDB67357330D77DB6F0B33 /* [CP] Check Pods Manifest.lock */,
+				174F91FFC0B5E65968189D95 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				26F0F5DEFE37D88FAA698E04 /* [CP] Embed Pods Frameworks */,
-				66CD77D987080BF4FCF6B386 /* [CP] Copy Pods Resources */,
+				D64C442F9DC5AD86D0968878 /* [CP] Embed Pods Frameworks */,
+				C28612B300412A1CEAA48446 /* [CP] Copy Pods Resources */,
+				7B3D7042C5C55E9DA7A522E2 /* [CP-User] [RNGoogleMobileAds] Configuration */,
 			);
 			buildRules = (
 			);
@@ -293,13 +270,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5EBEDD512B67F08300303C6F /* Feather.ttf in Resources */,
-				5EBEDD4E2B67F07400303C6F /* AntDesign.ttf in Resources */,
-				5EBEDD572B67F0A000303C6F /* MaterialCommunityIcons.ttf in Resources */,
-				5EBEDD542B67F09100303C6F /* FontAwesome.ttf in Resources */,
-				1D7BF0D63BE041AFA4685A64 /* NudiVedicBold.ttf in Resources */,
-				C681E2EB939E49E1B4BF57E4 /* NudiParijatha.ttf in Resources */,
-				0162AC06C3DE4CB3923AFB78 /* NiudiVedic.ttf in Resources */,
 				E0624068D0F64EBCBFB09399 /* NudiParijathaBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -308,19 +278,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5EBEDD4D2B67F07400303C6F /* AntDesign.ttf in Resources */,
-				5EBEDD532B67F09100303C6F /* FontAwesome.ttf in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
-				5EBEDD502B67F08300303C6F /* Feather.ttf in Resources */,
-				5EBEDD562B67F09F00303C6F /* MaterialCommunityIcons.ttf in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				10D0BDA52E184FB2A8E09994 /* NotoSerif.ttf in Resources */,
 				3328F9FC0D7F4775A918DF0D /* brhknde.ttf in Resources */,
 				BDCC506F85DF49829B1A7DE3 /* NotoSans.ttf in Resources */,
-				6838352D6FEF461AB485836E /* NudiVedicBold.ttf in Resources */,
-				2BE61BAD51BF4B789ACA2B87 /* NudiParijatha.ttf in Resources */,
-				436F9188632B45D2B6A09651 /* NiudiVedic.ttf in Resources */,
 				E8D825607D3440C0A097D50E /* NudiParijathaBold.ttf in Resources */,
+				6BB5ACAC603BC03011B8F2AC /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -343,63 +307,7 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		26F0F5DEFE37D88FAA698E04 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Stothram/Pods-Stothram-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Stothram/Pods-Stothram-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Stothram/Pods-Stothram-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		46C2E1F88BC410750C099F10 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		4FB8C52A30C31A27A41E02AB /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Stothram-StothramTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		5BDDB67357330D77DB6F0B33 /* [CP] Check Pods Manifest.lock */ = {
+		174F91FFC0B5E65968189D95 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -421,7 +329,77 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		66CD77D987080BF4FCF6B386 /* [CP] Copy Pods Resources */ = {
+		40B5DA8822F17452B006A6B4 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		4EB45B411DAAE7FDC63F5C64 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Stothram-StothramTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5D60990856FAEC62B429387D /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7B3D7042C5C55E9DA7A522E2 /* [CP-User] [RNGoogleMobileAds] Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNGoogleMobileAds] Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n\n##########################################################################\n##########################################################################\n#\n#  NOTE THAT IF YOU CHANGE THIS FILE YOU MUST RUN pod install AFTERWARDS\n#\n#  This file is installed as an Xcode build script in the project file\n#  by cocoapods, and you will not see your changes until you pod install\n#\n##########################################################################\n##########################################################################\n\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_PROJECT_ABBREVIATION=\"RNGoogleMobileAds\"\n_JSON_ROOT=\"'react-native-google-mobile-ads'\"\n_JSON_FILE_NAME='app.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n# Production Xcode uses /usr/libexec/PlistBuddy. Tests may inject RNGMA_PLIST_BUDDY\n# (Linux CI has no system PlistBuddy; setPlistValue would otherwise no-op via ||).\n_PLIST_BUDDY=\"${RNGMA_PLIST_BUDDY:-/usr/libexec/PlistBuddy}\"\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n_PACKAGE_JSON_NAME='package.json'\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"note:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"note:      '$1' already exists\"\n}\n\nfunction getJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"note: -> ${_PROJECT_ABBREVIATION} build script started\"\necho \"note: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == *.generated ]]; then continue; fi\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"note:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"note:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  _RN_ROOT_EXISTS=$(ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"error: python3 not found, app.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.delay_app_measurement_init\n  _DELAY_APP_MEASUREMENT=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"delay_app_measurement_init\")\n  if [[ $_DELAY_APP_MEASUREMENT == \"true\" ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADDelayAppMeasurementInit\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"YES\")\n  fi\n\n  # config.ios_app_id\n  _IOS_APP_ID=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"ios_app_id\")\n  if [[ $_IOS_APP_ID ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADApplicationIdentifier\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_IOS_APP_ID\")\n  fi\n\n  # config.sk_ad_network_items\n  _SK_AD_NETWORK_ITEMS=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"sk_ad_network_items\")\n  if [[ $_SK_AD_NETWORK_ITEMS ]]; then\n    _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems\")\n    _PLIST_ENTRY_TYPES+=(\"array\")\n    _PLIST_ENTRY_VALUES+=(\"\")\n\n    oldifs=$IFS\n    IFS=\"\n\"\n    array=($(echo \"$_SK_AD_NETWORK_ITEMS\"))\n    IFS=$oldifs\n    for i in \"${!array[@]}\"; do\n      _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems:$i:SKAdNetworkIdentifier\")\n      _PLIST_ENTRY_TYPES+=(\"string\")\n      _PLIST_ENTRY_VALUES+=(\"${array[i]}\")  \n    done\n  fi\n\n    # config.user_tracking_usage_description\n  _USER_TRACKING_USAGE_DESCRIPTION=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"user_tracking_usage_description\")\n  if [[ $_USER_TRACKING_USAGE_DESCRIPTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"NSUserTrackingUsageDescription\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_USER_TRACKING_USAGE_DESCRIPTION\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"note:   An ${_JSON_FILE_NAME} file was not found, whilst this file is optional it is recommended to include it to auto-configure services.\"\nfi;\n\necho \"note: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\n# Xcode may start this Build Phase before Process Info.plist has finished writing\n# $(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH) (GitHub #568). Autolinking already sets\n# after_compile + input_files + always_out_of_date; still poll briefly for the race.\n# RNGMA_INFOPLIST_WAIT_MAX = poll count (default 150 × 0.2s ≈ 30s). Use 0 in tests.\n_PLIST_WAIT_MAX=\"${RNGMA_INFOPLIST_WAIT_MAX:-150}\"\n_PLIST_WAIT_I=0\nwhile ! [[ -f \"${_TARGET_PLIST}\" ]]; do\n  if [[ ${_PLIST_WAIT_I} -ge ${_PLIST_WAIT_MAX} ]]; then\n    break\n  fi\n  if [[ $((_PLIST_WAIT_I % 25)) -eq 0 ]]; then\n    echo \"note:   waiting for Info.plist at ${_TARGET_PLIST} (${_PLIST_WAIT_I}/${_PLIST_WAIT_MAX})\"\n  fi\n  sleep 0.2\n  _PLIST_WAIT_I=$((_PLIST_WAIT_I + 1))\ndone\n\nif ! [[ -f \"${_TARGET_PLIST}\" ]]; then\n  echo \"error: unable to locate Info.plist to set properties. App will crash without GADApplicationIdentifier set.\"\n  echo \"error: expected path: ${_TARGET_PLIST}\"\n  echo \"error: if this persists, confirm the [RNGoogleMobileAds] Configuration Build Phase is after Process Info.plist, has Input Files \\$(BUILT_PRODUCTS_DIR)/\\$(INFOPLIST_PATH), and run pod install after upgrading this package.\"\n  exit 1\nfi\n\nif ! [[ $_IOS_APP_ID ]]; then\n  echo \"warning:  ios_app_id key not found in react-native-google-mobile-ads key in app.json. App will crash without it. You may safely ignore this warning if you are using our Expo config plugin.\"\n  exit 0\nfi\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"note: <- ${_PROJECT_ABBREVIATION} build script finished\"\n";
+		};
+		C28612B300412A1CEAA48446 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -438,21 +416,21 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Stothram/Pods-Stothram-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		7FE5FE5F77C81540FC6A5C8A /* [CP] Embed Pods Frameworks */ = {
+		D64C442F9DC5AD86D0968878 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Stothram/Pods-Stothram-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Stothram/Pods-Stothram-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Stothram/Pods-Stothram-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -470,8 +448,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
-				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				5F1A2B3C4D5E6F708192A3B6 /* AppDelegate.swift in Sources */,
+				5F1A2B3C4D5E6F708192A3B7 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -488,7 +466,7 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9B0D2B738A028265EC22E013 /* Pods-Stothram-StothramTests.debug.xcconfig */;
+			baseConfigurationReference = 4C93F882F77E327F815DD17F /* Pods-Stothram-StothramTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -497,7 +475,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = StothramTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -516,13 +494,13 @@
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 56663478EE5FF03CF9F9A922 /* Pods-Stothram-StothramTests.release.xcconfig */;
+			baseConfigurationReference = 4AB3AE7ADF587C8EFBAD6872 /* Pods-Stothram-StothramTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = StothramTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -541,7 +519,7 @@
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5E95B49127B3B5AF2258815D /* Pods-Stothram.debug.xcconfig */;
+			baseConfigurationReference = FAB78B01C6900AAE74735990 /* Pods-Stothram.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -568,7 +546,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 29B016136BFDC4CC80F397C1 /* Pods-Stothram.release.xcconfig */;
+			baseConfigurationReference = 1E04EA41C333EBC15A965C91 /* Pods-Stothram.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -640,7 +618,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
@@ -652,20 +630,26 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_CFLAGS = "$(inherited)";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					" ",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
 				USE_HERMES = true;
 			};
 			name = Debug;
@@ -713,7 +697,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					/usr/lib/swift,
 					"$(inherited)",
@@ -725,18 +709,23 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_CFLAGS = "$(inherited)";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					" ",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
-import { API_URL, CACHED_DATA_KEYS } from './constants';
+import { API_URL, CACHED_DATA_KEYS, DATA_URLS } from './constants';
 // Default constants for data thresholds
 export const DEFAULT_DATA_THRESHOLDS = {
   HOME: 1 * 60 * 60 * 1000, // 1 hour in milliseconds

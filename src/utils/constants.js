@@ -14,6 +14,13 @@ export const DATA_URLS = Object.freeze({
   SETTINGS: `${API_URL}/setting-screen-data`,
 });
 
+export const AD_UNITS_BANNER = Object.freeze([
+  'ca-app-pub-0714649342045057/8222174259',
+  'ca-app-pub-0714649342045057/5615643477',
+  'ca-app-pub-0714649342045057/1676398465',
+  'ca-app-pub-0714649342045057/6338246941',
+]);
+
 export const CACHED_DATA_KEYS = Object.freeze({
   HOME: 'CACHED_HOME_SCREEN',
   SETTINGS: 'CACHED_SETTINGS_SCREEN',
