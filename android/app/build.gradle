@@ -108,7 +108,8 @@ android {
             // ✅ Enable R8 shrinking + code minification
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            // AGP 9 adds the default Android keep rules itself
+            proguardFiles "proguard-rules.pro"
         }
     }
 }
@@ -119,4 +120,7 @@ dependencies {
 
     // ✅ Always use Hermes
     implementation("com.facebook.react:hermes-android")
+
+    // Used by Fresco HEIF exif handling
+    implementation("androidx.exifinterface:exifinterface:1.4.1")
 }

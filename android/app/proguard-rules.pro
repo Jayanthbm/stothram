@@ -8,3 +8,6 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+# androidx.window reflection targets device-only APIs that are not on all SDKs
+-dontwarn androidx.window.extensions.**
