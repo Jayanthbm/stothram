@@ -82,3 +82,5 @@ yarn-error.log
 
 .claude
 .codegraph
+# Xcode archive
+*.xcarchive

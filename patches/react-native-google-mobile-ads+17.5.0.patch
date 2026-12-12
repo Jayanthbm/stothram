@@ -1,0 +1,466 @@
+diff --git a/node_modules/react-native-google-mobile-ads/android/generated/jni/RNGoogleMobileAdsSpec-generated.cpp b/node_modules/react-native-google-mobile-ads/android/generated/jni/RNGoogleMobileAdsSpec-generated.cpp
+index 493f164..7740b95 100644
+--- a/node_modules/react-native-google-mobile-ads/android/generated/jni/RNGoogleMobileAdsSpec-generated.cpp
++++ b/node_modules/react-native-google-mobile-ads/android/generated/jni/RNGoogleMobileAdsSpec-generated.cpp
+@@ -13,83 +13,67 @@
+ namespace facebook::react {
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_initializeApp(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "initializeApp", "(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "initializeApp", "(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_setAutomaticDataCollectionEnabled(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAutomaticDataCollectionEnabled", "(Ljava/lang/String;Z)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAutomaticDataCollectionEnabled", "(Ljava/lang/String;Z)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_deleteApp(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "deleteApp", "(Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "deleteApp", "(Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_eventsNotifyReady(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "eventsNotifyReady", "(Z)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "eventsNotifyReady", "(Z)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_eventsGetListeners(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "eventsGetListeners", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "eventsGetListeners", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_eventsPing(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "eventsPing", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "eventsPing", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_eventsAddListener(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "eventsAddListener", "(Ljava/lang/String;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "eventsAddListener", "(Ljava/lang/String;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_eventsRemoveListener(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "eventsRemoveListener", "(Ljava/lang/String;Z)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "eventsRemoveListener", "(Ljava/lang/String;Z)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_addListener(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "addListener", "(Ljava/lang/String;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "addListener", "(Ljava/lang/String;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_removeListeners(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "removeListeners", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "removeListeners", "(D)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_metaGetAll(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "metaGetAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "metaGetAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_jsonGetAll(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "jsonGetAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "jsonGetAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_preferencesSetBool(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesSetBool", "(Ljava/lang/String;ZLcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesSetBool", "(Ljava/lang/String;ZLcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_preferencesSetString(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesSetString", "(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesSetString", "(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_preferencesGetAll(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesGetAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesGetAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppModuleSpecJSI_preferencesClearAll(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesClearAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "preferencesClearAll", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ NativeAppModuleSpecJSI::NativeAppModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -112,18 +96,15 @@ NativeAppModuleSpecJSI::NativeAppModuleSpecJSI(const JavaTurboModule::InitParams
+   methodMap_["preferencesClearAll"] = MethodMetadata {0, __hostFunction_NativeAppModuleSpecJSI_preferencesClearAll};
+ }
+ static facebook::jsi::Value __hostFunction_NativeAppOpenModuleSpecJSI_appOpenLoad(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "appOpenLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "appOpenLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppOpenModuleSpecJSI_appOpenShow(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "appOpenShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "appOpenShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeAppOpenModuleSpecJSI_appOpenDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "appOpenDestroy", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "appOpenDestroy", "(D)V", args, count);
+ }
+ 
+ NativeAppOpenModuleSpecJSI::NativeAppOpenModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -133,58 +114,47 @@ NativeAppOpenModuleSpecJSI::NativeAppOpenModuleSpecJSI(const JavaTurboModule::In
+   methodMap_["appOpenDestroy"] = MethodMetadata {1, __hostFunction_NativeAppOpenModuleSpecJSI_appOpenDestroy};
+ }
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_requestInfoUpdate(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "requestInfoUpdate", "(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "requestInfoUpdate", "(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_showForm(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "showForm", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "showForm", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_showPrivacyOptionsForm(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "showPrivacyOptionsForm", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "showPrivacyOptionsForm", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_loadAndShowConsentFormIfRequired(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "loadAndShowConsentFormIfRequired", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "loadAndShowConsentFormIfRequired", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_getConsentInfo(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getConsentInfo", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getConsentInfo", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_getTCString(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getTCString", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getTCString", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_getGppString(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getGppString", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getGppString", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_getGdprApplies(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getGdprApplies", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getGdprApplies", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_getPurposeConsents(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getPurposeConsents", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getPurposeConsents", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_getPurposeLegitimateInterests(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getPurposeLegitimateInterests", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "getPurposeLegitimateInterests", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeConsentModuleSpecJSI_reset(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "reset", "()V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "reset", "()V", args, count);
+ }
+ 
+ NativeConsentModuleSpecJSI::NativeConsentModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -202,48 +172,39 @@ NativeConsentModuleSpecJSI::NativeConsentModuleSpecJSI(const JavaTurboModule::In
+   methodMap_["reset"] = MethodMetadata {0, __hostFunction_NativeConsentModuleSpecJSI_reset};
+ }
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_getConstants(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, ObjectKind, "getConstants", "()Ljava/util/Map;", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, ObjectKind, "getConstants", "()Ljava/util/Map;", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_initialize(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "initialize", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "initialize", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_setRequestConfiguration(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "setRequestConfiguration", "(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "setRequestConfiguration", "(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_openAdInspector(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "openAdInspector", "(Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "openAdInspector", "(Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_openDebugMenu(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "openDebugMenu", "(Ljava/lang/String;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "openDebugMenu", "(Ljava/lang/String;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_setAppVolume(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAppVolume", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAppVolume", "(D)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_setAppMuted(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAppMuted", "(Z)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAppMuted", "(Z)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_setAudioSessionIsApplicationManaged(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAudioSessionIsApplicationManaged", "(Z)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "setAudioSessionIsApplicationManaged", "(Z)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_registerWebView(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "registerWebView", "(DLcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "registerWebView", "(DLcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ NativeGoogleMobileAdsModuleSpecJSI::NativeGoogleMobileAdsModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -259,38 +220,31 @@ NativeGoogleMobileAdsModuleSpecJSI::NativeGoogleMobileAdsModuleSpecJSI(const Jav
+   methodMap_["registerWebView"] = MethodMetadata {1, __hostFunction_NativeGoogleMobileAdsModuleSpecJSI_registerWebView};
+ }
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsNativeModuleSpecJSI_load(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "load", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "load", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsNativeModuleSpecJSI_destroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "destroy", "(Ljava/lang/String;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "destroy", "(Ljava/lang/String;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsNativeModuleSpecJSI_loadMultiFormat(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "loadMultiFormat", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "loadMultiFormat", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsNativeModuleSpecJSI_destroyHandle(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "destroyHandle", "(Ljava/lang/String;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "destroyHandle", "(Ljava/lang/String;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsNativeModuleSpecJSI_loadCustomNative(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "loadCustomNative", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "loadCustomNative", "(Ljava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsNativeModuleSpecJSI_performCustomNativeClick(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "performCustomNativeClick", "(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "performCustomNativeClick", "(Ljava/lang/String;Ljava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsNativeModuleSpecJSI_recordCustomNativeImpression(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "recordCustomNativeImpression", "(Ljava/lang/String;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "recordCustomNativeImpression", "(Ljava/lang/String;)V", args, count);
+ }
+ 
+ NativeGoogleMobileAdsNativeModuleSpecJSI::NativeGoogleMobileAdsNativeModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -306,28 +260,23 @@ NativeGoogleMobileAdsNativeModuleSpecJSI::NativeGoogleMobileAdsNativeModuleSpecJ
+   configureEventEmitterCallback();
+ }
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsPoolModuleSpecJSI_poolStart(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolStart", "(Ljava/lang/String;Ljava/lang/String;DLjava/lang/String;DLcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolStart", "(Ljava/lang/String;Ljava/lang/String;DLjava/lang/String;DLcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsPoolModuleSpecJSI_poolGetAvailability(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolGetAvailability", "(Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolGetAvailability", "(Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsPoolModuleSpecJSI_poolPeekResponseInfo(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolPeekResponseInfo", "(Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolPeekResponseInfo", "(Ljava/lang/String;Ljava/lang/String;DLcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsPoolModuleSpecJSI_poolPoll(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolPoll", "(Ljava/lang/String;Ljava/lang/String;DDLjava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "poolPoll", "(Ljava/lang/String;Ljava/lang/String;DDLjava/lang/String;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeGoogleMobileAdsPoolModuleSpecJSI_poolDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "poolDestroy", "(Ljava/lang/String;Ljava/lang/String;D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "poolDestroy", "(Ljava/lang/String;Ljava/lang/String;D)V", args, count);
+ }
+ 
+ NativeGoogleMobileAdsPoolModuleSpecJSI::NativeGoogleMobileAdsPoolModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -339,13 +288,11 @@ NativeGoogleMobileAdsPoolModuleSpecJSI::NativeGoogleMobileAdsPoolModuleSpecJSI(c
+   methodMap_["poolDestroy"] = MethodMetadata {3, __hostFunction_NativeGoogleMobileAdsPoolModuleSpecJSI_poolDestroy};
+ }
+ static facebook::jsi::Value __hostFunction_NativeIconAdModuleSpecJSI_iconAdLoad(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "iconAdLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "iconAdLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeIconAdModuleSpecJSI_iconAdDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "iconAdDestroy", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "iconAdDestroy", "(D)V", args, count);
+ }
+ 
+ NativeIconAdModuleSpecJSI::NativeIconAdModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -354,18 +301,15 @@ NativeIconAdModuleSpecJSI::NativeIconAdModuleSpecJSI(const JavaTurboModule::Init
+   methodMap_["iconAdDestroy"] = MethodMetadata {1, __hostFunction_NativeIconAdModuleSpecJSI_iconAdDestroy};
+ }
+ static facebook::jsi::Value __hostFunction_NativeInterstitialModuleSpecJSI_interstitialLoad(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "interstitialLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "interstitialLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeInterstitialModuleSpecJSI_interstitialShow(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "interstitialShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "interstitialShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeInterstitialModuleSpecJSI_interstitialDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "interstitialDestroy", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "interstitialDestroy", "(D)V", args, count);
+ }
+ 
+ NativeInterstitialModuleSpecJSI::NativeInterstitialModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -375,23 +319,19 @@ NativeInterstitialModuleSpecJSI::NativeInterstitialModuleSpecJSI(const JavaTurbo
+   methodMap_["interstitialDestroy"] = MethodMetadata {1, __hostFunction_NativeInterstitialModuleSpecJSI_interstitialDestroy};
+ }
+ static facebook::jsi::Value __hostFunction_NativePictureInPictureModuleSpecJSI_pictureInPictureLoad(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "pictureInPictureLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "pictureInPictureLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativePictureInPictureModuleSpecJSI_pictureInPictureShow(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "pictureInPictureShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "pictureInPictureShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativePictureInPictureModuleSpecJSI_pictureInPictureHide(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "pictureInPictureHide", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "pictureInPictureHide", "(D)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativePictureInPictureModuleSpecJSI_pictureInPictureDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "pictureInPictureDestroy", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "pictureInPictureDestroy", "(D)V", args, count);
+ }
+ 
+ NativePictureInPictureModuleSpecJSI::NativePictureInPictureModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -402,18 +342,15 @@ NativePictureInPictureModuleSpecJSI::NativePictureInPictureModuleSpecJSI(const J
+   methodMap_["pictureInPictureDestroy"] = MethodMetadata {1, __hostFunction_NativePictureInPictureModuleSpecJSI_pictureInPictureDestroy};
+ }
+ static facebook::jsi::Value __hostFunction_NativeRewardedInterstitialModuleSpecJSI_rewardedInterstitialLoad(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedInterstitialLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedInterstitialLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeRewardedInterstitialModuleSpecJSI_rewardedInterstitialShow(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "rewardedInterstitialShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "rewardedInterstitialShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeRewardedInterstitialModuleSpecJSI_rewardedInterstitialDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedInterstitialDestroy", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedInterstitialDestroy", "(D)V", args, count);
+ }
+ 
+ NativeRewardedInterstitialModuleSpecJSI::NativeRewardedInterstitialModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -423,18 +360,15 @@ NativeRewardedInterstitialModuleSpecJSI::NativeRewardedInterstitialModuleSpecJSI
+   methodMap_["rewardedInterstitialDestroy"] = MethodMetadata {1, __hostFunction_NativeRewardedInterstitialModuleSpecJSI_rewardedInterstitialDestroy};
+ }
+ static facebook::jsi::Value __hostFunction_NativeRewardedModuleSpecJSI_rewardedLoad(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeRewardedModuleSpecJSI_rewardedShow(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "rewardedShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, PromiseKind, "rewardedShow", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeRewardedModuleSpecJSI_rewardedDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedDestroy", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "rewardedDestroy", "(D)V", args, count);
+ }
+ 
+ NativeRewardedModuleSpecJSI::NativeRewardedModuleSpecJSI(const JavaTurboModule::InitParams &params)
+@@ -444,18 +378,15 @@ NativeRewardedModuleSpecJSI::NativeRewardedModuleSpecJSI(const JavaTurboModule::
+   methodMap_["rewardedDestroy"] = MethodMetadata {1, __hostFunction_NativeRewardedModuleSpecJSI_rewardedDestroy};
+ }
+ static facebook::jsi::Value __hostFunction_NativeSwipeableInterstitialAdModuleSpecJSI_swipeableInterstitialLoad(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "swipeableInterstitialLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "swipeableInterstitialLoad", "(DLjava/lang/String;Lcom/facebook/react/bridge/ReadableMap;)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeSwipeableInterstitialAdModuleSpecJSI_swipeableInterstitialDestroy(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "swipeableInterstitialDestroy", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "swipeableInterstitialDestroy", "(D)V", args, count);
+ }
+ 
+ static facebook::jsi::Value __hostFunction_NativeSwipeableInterstitialAdModuleSpecJSI_swipeableInterstitialRecordCustomClickGesture(facebook::jsi::Runtime& rt, TurboModule &turboModule, const facebook::jsi::Value* args, size_t count) {
+-  static jmethodID cachedMethodId = nullptr;
+-  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "swipeableInterstitialRecordCustomClickGesture", "(D)V", args, count, cachedMethodId);
++  return static_cast<JavaTurboModule &>(turboModule).invokeJavaMethod(rt, VoidKind, "swipeableInterstitialRecordCustomClickGesture", "(D)V", args, count);
+ }
+ 
+ NativeSwipeableInterstitialAdModuleSpecJSI::NativeSwipeableInterstitialAdModuleSpecJSI(const JavaTurboModule::InitParams &params)

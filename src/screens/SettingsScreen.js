@@ -216,7 +216,7 @@ const SettingsScreen = () => {
       const keysToRemove = keys.filter(key => !keysToPreserve.includes(key));
 
       if (keysToRemove.length > 0) {
-        await AsyncStorage.multiRemove(keysToRemove);
+        await AsyncStorage.removeMany(keysToRemove);
       }
       const message = force
         ? `${keysToRemove.length} entries removed`
