@@ -1,9 +1,10 @@
 // src/components/BottomSheetModal.jsx
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Modal,
+  ScrollView,
   TouchableWithoutFeedback,
   View,
   Platform,
@@ -15,14 +16,19 @@ import PageTitle from './PageTitle';
 const BottomSheetModal = ({ visible = false, closeModal, title, children }) => {
   const { theme } = useTheme();
 
-  const translateY = useRef(new Animated.Value(400)).current;
+  const [height, setHeight] = useState(0);
+  const progress = useRef(new Animated.Value(1)).current;
+  const translateY = progress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, height],
+  });
   const overlayOpacity = useRef(new Animated.Value(0)).current;
 
   // Animate open/close
   useEffect(() => {
     if (visible) {
       Animated.parallel([
-        Animated.timing(translateY, {
+        Animated.timing(progress, {
           toValue: 0,
           duration: 280,
           useNativeDriver: true,
@@ -35,8 +41,8 @@ const BottomSheetModal = ({ visible = false, closeModal, title, children }) => {
       ]).start();
     } else {
       Animated.parallel([
-        Animated.timing(translateY, {
-          toValue: 400,
+        Animated.timing(progress, {
+          toValue: 1,
           duration: 240,
           useNativeDriver: true,
         }),
@@ -47,11 +53,12 @@ const BottomSheetModal = ({ visible = false, closeModal, title, children }) => {
         }),
       ]).start();
     }
-  }, [visible]);
+  }, [visible, progress, overlayOpacity]);
 
   return (
     <Modal
       visible={visible}
+      supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
       transparent
       animationType="none"
       onRequestClose={closeModal}
@@ -71,8 +78,10 @@ const BottomSheetModal = ({ visible = false, closeModal, title, children }) => {
       </TouchableWithoutFeedback>
 
       <Animated.View
+        onLayout={event => setHeight(event.nativeEvent.layout.height)}
         style={[
           styles.sheet,
+          !height && { opacity: 0 },
           {
             backgroundColor: theme.colors.surface,
             shadowColor: theme.colors.shadow,
@@ -90,7 +99,9 @@ const BottomSheetModal = ({ visible = false, closeModal, title, children }) => {
 
         {title ? <PageTitle title={title} /> : null}
 
-        <View style={styles.content}>{children}</View>
+        <ScrollView style={styles.content} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
       </Animated.View>
     </Modal>
   );
@@ -104,6 +115,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
+    maxWidth: 560,
+    maxHeight: '90%',
+    alignSelf: 'center',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: 20,

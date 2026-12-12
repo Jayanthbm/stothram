@@ -10,8 +10,8 @@ export const SCREEN_NAMES = Object.freeze({
 export const API_URL = 'https://stothram-api.jayanthbharadwajm.workers.dev/api';
 
 export const DATA_URLS = Object.freeze({
-  HOME: `${API_URL}/home-screen-data`,
-  SETTINGS: `${API_URL}/setting-screen-data`,
+  HOME: 'home-screen-data',
+  SETTINGS: 'setting-screen-data',
 });
 
 export const AD_UNITS_BANNER = Object.freeze([
@@ -29,6 +29,5 @@ export const CACHED_DATA_KEYS = Object.freeze({
   CACHE_THRESHOLDS: 'CACHE_THRESHOLDS',
   API_URL: 'API_URL',
   API_URL_EDIT_MENU: 'API_URL_EDIT_MENU',
-  DATA_URLS: 'DATA_URLS',
   MEANING_LANGUAGE: 'MEANING_LANGUAGE',
 });

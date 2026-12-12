@@ -1,15 +1,8 @@
 // src/screens/ListScreen.js
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   BackHandler,
-  Dimensions,
   FlatList,
   LayoutAnimation,
   StyleSheet,
@@ -17,40 +10,45 @@ import {
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
+import useScrollToTop from '../utils/useScrollToTop';
+import useContent from '../utils/useContent';
+import ContentStatus from '../components/ContentStatus';
 import AppBar from '../components/AppBar';
 import Card from '../components/Card';
 import SearchBar from '../components/SearchBar';
 import NoDataCard from '../components/NoDataCard';
 import { useTheme } from '../contexts/themeContext';
 import { SCREEN_NAMES } from '../utils/constants';
-import { dataHelper, preFetcher } from '../utils/dataUtils';
+
 import IconList from '../components/IconList';
 import ScrolltoTopIcon from '../components/ScrolltoTopIcon';
 import MyText from '../components/MyText';
 import Chip from '../components/Chip';
 
-const { width } = Dimensions.get('window');
-const CARD_MARGIN = 12;
-const GRID_CARD_WIDTH = (width - CARD_MARGIN * 3) / 2;
-const GRID_CARD_HEIGHT = 130;
+import useGridLayout, { GRID_GAP } from '../utils/useGridLayout';
 
 const ListScreen = ({ route }) => {
   const { type } = route.params;
   const { viewType, theme, toggleViewType, showDarkSwitch, toggleTheme } =
     useTheme();
   const navigation = useNavigation();
-  const listRef = useRef(null);
-
-  const [title, setTitle] = useState('');
-  const [dataUrl, setDataUrl] = useState(null);
-  const [list, setList] = useState([]);
+  const { columns, cardWidth, wide, gridWidth } = useGridLayout();
+  const { title, dataUrl } = type;
+  const state = useContent(
+    title,
+    dataUrl,
+    SCREEN_NAMES.LIST,
+    SCREEN_NAMES.READER,
+  );
+  const list = state.data?.data;
+  const firstVisible = useRef(0);
+  const trackVisible = useCallback(({ viewableItems }) => {
+    if (viewableItems.length) firstVisible.current = viewableItems[0].index;
+  }, []);
   const [searchValue, setSearchValue] = useState('');
   const [rendered, setRendered] = useState(false);
-  const [showScrollIcon, setShowScrollIcon] = useState(false);
-
-  // 🎞️ Animations: fade + slide
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(20)).current; // start slightly below
+  const { listRef, visible, handleScroll, scrollToTop, animation } =
+    useScrollToTop();
 
   // 🔹 Right icons (theme + toggle view)
   const rightIcons = useMemo(() => {
@@ -68,46 +66,23 @@ const ListScreen = ({ route }) => {
     return icons;
   }, [showDarkSwitch, toggleTheme, viewType, toggleViewType]);
 
-  // 🔹 Set title and URL
-  useEffect(() => {
-    if (type) {
-      setTitle(type?.title || '');
-      setDataUrl(type?.dataUrl || null);
-    }
-  }, [type]);
-
-  // 🔹 Fetch data
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const fetchedData = await dataHelper(title, dataUrl, SCREEN_NAMES.LIST);
-        if (fetchedData?.data) {
-          setList(fetchedData.data);
-          preFetcher(fetchedData.data, SCREEN_NAMES.READER);
-        }
-      } catch (error) {
-        console.error('Error loading list:', error);
-      }
-    };
-    if (dataUrl) fetchData();
-  }, [dataUrl]);
-
-  // 🔹 Search filter
+  const searchIndex = useMemo(
+    () =>
+      (list || []).map(item => ({
+        item,
+        id: String(item.id ?? ''),
+        text: [item.title, item.displayTitle].join(' ').toLowerCase(),
+      })),
+    [list],
+  );
   const filteredData = useMemo(() => {
-    const query = searchValue.trim();
-
-    if (!query) return list;
-
-    // Numeric search by ID
-    if (/^\d+$/.test(query)) {
-      return list.filter(item => String(item?.id ?? '').includes(query));
-    }
-
-    // Original title search
-    return list.filter(item =>
-      item?.title?.toLowerCase().includes(query.toLowerCase()),
-    );
-  }, [list, searchValue]);
+    const query = searchValue.trim().toLowerCase();
+    if (!query) return list || [];
+    const field = /^\d+$/.test(query) ? 'id' : 'text';
+    return searchIndex
+      .filter(entry => entry[field].includes(query))
+      .map(entry => entry.item);
+  }, [list, searchIndex, searchValue]);
 
   const handleSearch = text => {
     setSearchValue(text);
@@ -116,43 +91,50 @@ const ListScreen = ({ route }) => {
 
   const handleItemClick = useCallback(
     item => navigation.navigate('Reader', { item, type: type }),
-    [navigation],
+    [navigation, type],
   );
 
-  const renderItem = ({ item }) =>
-    viewType === 'list' ? (
-      <IconList
-        id={item.id}
-        leftIcon="note-text"
-        title={item.displayTitle || item.title}
-        onPress={() => handleItemClick(item)}
-        textStyle={{
-          fontSize: 18,
-          fontWeight: '600',
-          textOverflow: 'ellipsis',
-          fontFamily: 'NotoSerif',
-        }}
-      />
-    ) : (
-      <Card
-        onPress={() => handleItemClick(item)}
-        style={{ width: GRID_CARD_WIDTH, height: GRID_CARD_HEIGHT }}
-      >
-        <View style={styles.cardGridContent}>
-          <View style={styles.chipContainer}>
-            <Chip label={item.id} />
+  const renderItem = useCallback(
+    ({ item }) =>
+      viewType === 'list' ? (
+        <IconList
+          id={item.id}
+          leftIcon="note-text"
+          title={item.displayTitle || item.title}
+          onPress={() => handleItemClick(item)}
+          textStyle={{
+            fontSize: 18,
+            fontWeight: '600',
+            textOverflow: 'ellipsis',
+            fontFamily: 'NotoSerif',
+          }}
+        />
+      ) : (
+        <Card
+          onPress={() => handleItemClick(item)}
+          style={{
+            width: cardWidth,
+            height: wide ? 160 : 130,
+            ...(wide && { marginVertical: 0 }),
+          }}
+        >
+          <View style={styles.cardGridContent}>
+            <View style={styles.chipContainer}>
+              <Chip label={item.id} />
+            </View>
+            <MaterialDesignIcons
+              name="note-text"
+              size={60}
+              color={theme.colors.primary}
+            />
+            <MyText numberOfLines={wide ? 2 : 1} style={styles.gridTitle}>
+              {item.displayTitle || item.title}
+            </MyText>
           </View>
-          <MaterialDesignIcons
-            name="note-text"
-            size={60}
-            color={theme.colors.primary}
-          />
-          <MyText style={styles.gridTitle}>
-            {item.displayTitle || item.title}
-          </MyText>
-        </View>
-      </Card>
-    );
+        </Card>
+      ),
+    [viewType, handleItemClick, wide, cardWidth, theme.colors.primary],
+  );
 
   // ✅ Handle hardware back only when screen focused
   useFocusEffect(
@@ -173,124 +155,95 @@ const ListScreen = ({ route }) => {
     }, [navigation]),
   );
 
-  // ✅ Scroll listener to show/hide button with animation
-  const handleScroll = event => {
-    const offsetY = event.nativeEvent.contentOffset.y;
-    const shouldShow = offsetY > 250;
-
-    if (shouldShow && !showScrollIcon) {
-      setShowScrollIcon(true);
-      Animated.parallel([
-        Animated.timing(fadeAnim, {
-          toValue: 1,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-        Animated.timing(slideAnim, {
-          toValue: 0,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    } else if (!shouldShow && showScrollIcon) {
-      setShowScrollIcon(false);
-      Animated.parallel([
-        Animated.timing(fadeAnim, {
-          toValue: 0,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-        Animated.timing(slideAnim, {
-          toValue: 20,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  };
-
-  // ✅ Scroll to top function
-  const scrollToTop = () => {
-    listRef.current?.scrollToOffset({ offset: 0, animated: true });
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideAnim, {
-        toValue: 20,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-    ]).start(() => setShowScrollIcon(false));
-  };
-
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <AppBar title={title} rightIcons={rightIcons} />
 
-      <View style={styles.searchWrapper}>
-        <SearchBar
-          placeholder={`Search ${title}`}
-          value={searchValue}
-          onChangeText={handleSearch}
-          onClear={() => setSearchValue('')}
-        />
-      </View>
-
-      {rendered && filteredData.length === 0 && (
-        <NoDataCard
-          title={`No data found in ${title}`}
-          onActionPress={() => {
-            setSearchValue('');
-            handleSearch('');
-          }}
-        />
-      )}
-
-      <FlatList
-        ref={listRef}
-        data={filteredData}
-        keyExtractor={(item, index) => `${item.id ?? item.title}-${index}`}
-        numColumns={viewType === 'list' ? 1 : 2}
-        renderItem={renderItem}
-        columnWrapperStyle={viewType === 'list' ? null : styles.gridRow}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-        key={viewType}
-        removeClippedSubviews={false}
-        initialNumToRender={10}
-        windowSize={5}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
-      />
-
-      {/* 🧭 Scroll to Top Button with Fade + Slide */}
-      <Animated.View
+      <View
         style={{
-          opacity: fadeAnim,
-          transform: [{ translateY: slideAnim }],
+          flex: 1,
+          alignSelf: 'center',
+          width: viewType === 'list' ? Math.min(gridWidth, 820) : gridWidth,
         }}
       >
-        <ScrolltoTopIcon
-          visible={showScrollIcon}
-          onPress={scrollToTop}
-          align={viewType === 'list' ? 'right' : 'center'}
+        <View style={styles.searchWrapper}>
+          <SearchBar
+            placeholder={`Search ${title}`}
+            value={searchValue}
+            onChangeText={handleSearch}
+            onClear={() => setSearchValue('')}
+          />
+        </View>
+
+        <ContentStatus state={state} />
+        {state.data && rendered && filteredData.length === 0 && (
+          <NoDataCard
+            title={`No data found in ${title}`}
+            onActionPress={() => {
+              setSearchValue('');
+              handleSearch('');
+            }}
+          />
+        )}
+
+        <FlatList
+          ref={listRef}
+          onViewableItemsChanged={trackVisible}
+          initialScrollIndex={
+            viewType !== 'list' && filteredData.length
+              ? Math.floor(
+                  Math.min(firstVisible.current, filteredData.length - 1) /
+                    columns,
+                )
+              : undefined
+          }
+          getItemLayout={
+            viewType === 'list'
+              ? undefined
+              : (_, index) => {
+                  const length = (wide ? 160 : 130 + 16) + GRID_GAP;
+                  return { index, length, offset: index * length };
+                }
+          }
+          data={filteredData}
+          keyExtractor={(item, index) => `${item.id ?? item.title}-${index}`}
+          numColumns={viewType === 'list' ? 1 : columns}
+          renderItem={renderItem}
+          columnWrapperStyle={viewType === 'list' ? null : styles.gridRow}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          key={viewType === 'list' ? 'list' : columns}
+          removeClippedSubviews={false}
+          initialNumToRender={10}
+          windowSize={5}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
         />
-      </Animated.View>
+
+        {/* 🧭 Scroll to Top Button with Fade + Slide */}
+        <Animated.View
+          pointerEvents={visible ? 'box-none' : 'none'}
+          style={animation}
+        >
+          <ScrolltoTopIcon
+            visible={visible}
+            onPress={scrollToTop}
+            align={viewType === 'list' ? 'right' : 'center'}
+          />
+        </Animated.View>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   listContent: {
-    paddingHorizontal: CARD_MARGIN,
-    paddingBottom: CARD_MARGIN * 2,
+    paddingHorizontal: GRID_GAP,
+    paddingBottom: GRID_GAP * 2,
   },
   gridRow: {
-    justifyContent: 'space-between',
-    marginBottom: CARD_MARGIN,
+    columnGap: GRID_GAP,
+    marginBottom: GRID_GAP,
   },
   cardGridContent: {
     flex: 1,
@@ -303,6 +256,7 @@ const styles = StyleSheet.create({
     left: 1,
   },
   gridTitle: {
+    textAlign: 'center',
     marginTop: 6,
     fontSize: 16,
     fontWeight: '700',

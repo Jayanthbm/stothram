@@ -15,7 +15,7 @@ import AdmobBanner from './src/components/AdmobBanner';
 
 // Constants & Utilities
 import { SCREEN_NAMES } from './src/utils/constants';
-import { initCacheThresholds, initApiUrlToStorage } from './src/utils/dataUtils';
+import { initCacheThresholds } from './src/utils/dataUtils';
 
 const Stack = createNativeStackNavigator();
 
@@ -24,7 +24,6 @@ function AppContent() {
 
   useEffect(() => {
     initCacheThresholds();
-    initApiUrlToStorage();
   }, []);
 
   const navigationTheme = useMemo(
@@ -52,7 +51,7 @@ function AppContent() {
     <NavigationContainer theme={navigationTheme}>
       <SafeAreaView
         style={{ flex: 1, backgroundColor: theme.colors.background }}
-        edges={['top', 'bottom']}
+        edges={['top', 'bottom', 'left', 'right']}
       >
         <Stack.Navigator
           initialRouteName={SCREEN_NAMES.HOME}

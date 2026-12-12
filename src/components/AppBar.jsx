@@ -9,7 +9,6 @@ import MyText from './MyText';
 
 const ICON_SIZE = 26;
 const ICON_TOUCH = 44;
-const RIGHT_WIDTH = ICON_TOUCH * 2;
 
 const AppBar = ({ showBack = true, title = 'Stothram', rightIcons = [] }) => {
   const navigation = useNavigation();

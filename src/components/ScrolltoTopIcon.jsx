@@ -1,6 +1,6 @@
 // src/components/ScrolltoTopIcon.jsx
 import React from 'react';
-import { Dimensions, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
 import { useTheme } from '../contexts/themeContext';
 
@@ -13,7 +13,6 @@ const ScrolltoTopIcon = ({
   bottom = 20, // optional margin from bottom
 }) => {
   const { theme } = useTheme();
-  const { width } = Dimensions.get('window');
 
   // 🔹 Determine horizontal alignment
   let leftPosition = null;
@@ -27,17 +26,19 @@ const ScrolltoTopIcon = ({
       rightPosition = 24;
       break;
     default: // center
-      leftPosition = (width - ICON_SIZE) / 2;
+      leftPosition = '50%';
   }
 
   return (
     <TouchableOpacity
+      disabled={!visible}
       onPress={onPress}
       activeOpacity={0.7}
       style={{
         position: 'absolute',
         bottom,
         left: leftPosition,
+        marginLeft: align === 'center' ? -ICON_SIZE / 2 : 0,
         right: rightPosition,
         opacity: visible ? 1 : 0,
         zIndex: 20,

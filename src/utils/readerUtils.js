@@ -83,16 +83,6 @@ export const getAvailableMeaningLanguages = readerData => {
 };
 
 /**
- * Checks if reader data content contains any populated meanings.
- *
- * @param {object} readerData - Root reader data object.
- * @returns {boolean} True if at least one paragraph has non-empty meanings text.
- */
-export const hasMeaningsInContent = readerData => {
-  return getAvailableMeaningLanguages(readerData).length > 0;
-};
-
-/**
  * Resolves meaning text lines for a paragraph given selectedLanguage and available Meaning languages.
  * Fallback order:
  * 1. selectedLanguage

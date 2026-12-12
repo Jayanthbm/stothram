@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
 import Slider from '@react-native-community/slider';
-import NetInfo from '@react-native-community/netinfo';
+import useOnline from '../utils/useOnline';
 import MyText from './MyText';
 import { useTheme } from '../contexts/themeContext';
 import {
@@ -29,7 +29,18 @@ const formatTime = seconds => {
  * Audio Player for Top Screen Bar & Paragraph Cards.
  * Rendered ONLY if the device is connected to the internet.
  */
-const ReaderAudioButton = memo(
+const ReaderAudioButton = memo(props => {
+  const { audioUrl, start, end, isTopPlayer } = props;
+  if (
+    typeof audioUrl !== 'string' ||
+    !audioUrl.trim() ||
+    (!isTopPlayer && !start && !end)
+  )
+    return null;
+  return <AudioControls {...props} />;
+});
+
+const AudioControls = memo(
   ({
     audioUrl,
     start = 0,
@@ -40,48 +51,14 @@ const ReaderAudioButton = memo(
     onPress,
   }) => {
     const { theme } = useTheme();
-    const [isConnected, setIsConnected] = useState(true);
-    const [audioState, setAudioState] = useState({
-      isPlaying: false,
-      currentTime: 0,
-      duration: 0,
-      currentUrl: null,
-      activeStartTimestamp: 0,
-      activeEndTimestamp: 0,
-    });
+    const isConnected = useOnline();
+    const [audioState, setAudioState] = useState({});
 
-    useEffect(() => {
-      // Subscribe to network connection state
-      const unsubscribeNetInfo = NetInfo.addEventListener(state => {
-        setIsConnected(
-          Boolean(state.isConnected && state.isInternetReachable !== false),
-        );
-      });
-
-      const unsubscribeAudio = subscribeAudioState(state => {
-        setAudioState(state);
-      });
-
-      return () => {
-        unsubscribeNetInfo();
-        unsubscribeAudio();
-      };
-    }, []);
-
-    // Do not render audio player if offline
-    if (!isConnected) {
-      return null;
-    }
-
-    const hasUrl = typeof audioUrl === 'string' && audioUrl.trim().length > 0;
-    const hasTimestamps = start !== 0 || end !== 0;
-
-    // Show player only if URL is present (or start/end non-zero)
-    if (isTopPlayer) {
-      if (!hasUrl) return null;
-    } else {
-      if (!hasUrl || !hasTimestamps) return null;
-    }
+    useEffect(
+      () => subscribeAudioState(audioUrl, start, end, setAudioState),
+      [audioUrl, start, end],
+    );
+    if (!isConnected) return null;
 
     const isThisTrackLoaded =
       audioState.currentUrl === audioUrl &&

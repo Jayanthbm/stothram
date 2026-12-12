@@ -20,7 +20,7 @@ export default function MaterialSwitch({
       easing: Easing.inOut(Easing.ease),
       useNativeDriver: false,
     }).start();
-  }, [value]);
+  }, [value, anim]);
 
   const trackColor = anim.interpolate({
     inputRange: [0, 1],

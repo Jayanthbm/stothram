@@ -1,206 +1,153 @@
-// src/services/audioService.js
 import Sound from 'react-native-sound';
 
-// Enable playback in silence mode for iOS
 Sound.setCategory('Playback');
 
-let currentSound = null;
-let currentUrl = null;
-let isPlaying = false;
-let duration = 0;
-let currentTime = 0;
-let progressInterval = null;
-
+let sound = null;
+let timer = null;
+let playback = 0;
+let loading = false;
+const idle = {
+  currentUrl: null,
+  isPlaying: false,
+  currentTime: 0,
+  duration: 0,
+  activeStartTimestamp: 0,
+  activeEndTimestamp: 0,
+};
+let state = idle;
 const listeners = new Set();
 
-let activeStartTimestamp = 0;
-let activeEndTimestamp = 0;
+function matches(track, { url, start, end }) {
+  return (
+    track.currentUrl === url &&
+    track.activeStartTimestamp === start &&
+    track.activeEndTimestamp === end
+  );
+}
 
-const notifyListeners = () => {
-  const state = {
-    isPlaying,
-    currentTime,
-    duration,
-    currentUrl,
-    activeStartTimestamp,
-    activeEndTimestamp,
-  };
-  listeners.forEach(cb => cb(state));
-};
-
-export const subscribeAudioState = callback => {
-  listeners.add(callback);
-  // Send immediate state
-  callback({
-    isPlaying,
-    currentTime,
-    duration,
-    currentUrl,
-    activeStartTimestamp,
-    activeEndTimestamp,
-  });
-  return () => {
-    listeners.delete(callback);
-  };
-};
-
-const startProgressTimer = () => {
-  stopProgressTimer();
-  progressInterval = setInterval(() => {
-    if (currentSound && isPlaying) {
-      currentSound.getCurrentTime(seconds => {
-        currentTime = seconds;
-        notifyListeners();
-
-        // Auto-pause and reset active segment when current time reaches or exceeds end timestamp
-        if (activeEndTimestamp > 0 && seconds >= activeEndTimestamp) {
-          stopAudioTrack();
-        }
-      });
-    }
-  }, 200);
-};
-
-const stopProgressTimer = () => {
-  if (progressInterval) {
-    clearInterval(progressInterval);
-    progressInterval = null;
+function publish(next) {
+  const previous = state;
+  state = next;
+  for (const listener of listeners) {
+    if (matches(next, listener)) listener.callback(next);
+    else if (matches(previous, listener)) listener.callback(idle);
   }
-};
+}
 
-/**
- * Plays or toggles audio track with optional segment start and end timestamps.
- */
-export const playAudioTrack = ({
-  url,
-  title = 'Stothram',
-  start = 0,
-  end = 0,
-}) => {
-  if (!url) return;
+export function subscribeAudioState(url, start, end, callback) {
+  const listener = { url, start, end, callback };
+  listeners.add(listener);
+  callback(matches(state, listener) ? state : idle);
+  return () => listeners.delete(listener);
+}
 
-  const targetStart = start || 0;
-  const targetEnd = end > 0 ? end : 0;
+function invalidatePlayback() {
+  playback++;
+  clearInterval(timer);
+  timer = null;
+}
 
-  // If same URL is already loaded
-  if (currentSound && currentUrl === url) {
-    // Check if tapping the EXACT same segment/stanza that was active
-    const isSameSegment =
-      targetStart === 0 && targetEnd === 0
-        ? activeStartTimestamp === 0 && activeEndTimestamp === 0
-        : activeStartTimestamp === targetStart &&
-          activeEndTimestamp === targetEnd;
-
-    if (isSameSegment) {
-      if (isPlaying) {
-        pauseAudioTrack();
+function play() {
+  invalidatePlayback();
+  const token = playback;
+  publish({ ...state, isPlaying: true });
+  const instance = sound;
+  timer = setInterval(() => {
+    if (token !== playback) return;
+    instance.getCurrentTime(seconds => {
+      if (token !== playback) return;
+      if (state.activeEndTimestamp > 0 && seconds >= state.activeEndTimestamp) {
+        stopAudioTrack();
       } else {
-        // If current position has reached or passed the end timestamp, reset to start before playing
-        if (activeEndTimestamp > 0 && currentTime >= activeEndTimestamp - 0.5) {
-          currentSound.setCurrentTime(activeStartTimestamp);
-          currentTime = activeStartTimestamp;
-        }
-        currentSound.play(onPlaybackFinish);
-        isPlaying = true;
-        startProgressTimer();
-        notifyListeners();
+        publish({ ...state, currentTime: seconds });
       }
-    } else {
-      // Switching to a DIFFERENT stanza/segment:
-      // 1. Immediately update active timestamps to the NEW segment
-      activeStartTimestamp = targetStart;
-      activeEndTimestamp = targetEnd;
-      currentTime = targetStart;
+    });
+  }, 200);
+  instance.play(success => {
+    if (token !== playback) return;
+    if (!success) return stopAudioTrack();
+    invalidatePlayback();
+    publish({
+      ...state,
+      isPlaying: false,
+      currentTime: state.activeStartTimestamp,
+    });
+  });
+}
 
-      // 2. Seek sound to beginning of NEW segment
-      currentSound.setCurrentTime(targetStart);
-
-      // 3. Ensure sound is actively playing
-      currentSound.play(onPlaybackFinish);
-      isPlaying = true;
-      startProgressTimer();
-      notifyListeners();
+export function stopAudioTrack() {
+  invalidatePlayback();
+  const previous = sound;
+  sound = null;
+  // react-native-sound can only release a prepared instance. A pending
+  // instance releases itself in its load callback once preparation ends.
+  if (previous && !loading) {
+    try {
+      previous.stop();
+    } catch (error) {
+      console.warn('Audio stop failed', error);
     }
+    try {
+      previous.release();
+    } catch (error) {
+      console.warn('Audio release failed', error);
+    }
+  }
+  loading = false;
+  publish(idle);
+}
+
+export function playAudioTrack({ url, start = 0, end = 0 }) {
+  if (!url) return;
+  const segment = {
+    currentUrl: url,
+    activeStartTimestamp: start,
+    activeEndTimestamp: end,
+    currentTime: start,
+  };
+  if (sound && state.currentUrl === url) {
+    if (loading) {
+      publish({ ...state, ...segment });
+      return;
+    }
+    if (!matches(state, { url, start, end })) {
+      invalidatePlayback();
+      sound.setCurrentTime(start);
+      publish({ ...state, ...segment });
+    } else if (state.isPlaying) {
+      invalidatePlayback();
+      sound.pause();
+      publish({ ...state, isPlaying: false });
+      return;
+    } else if (state.currentTime === start) {
+      sound.setCurrentTime(start);
+    }
+    play();
     return;
   }
-
-  // Release previous sound instance if playing a new URL
   stopAudioTrack();
-
-  currentUrl = url;
-  activeStartTimestamp = targetStart;
-  activeEndTimestamp = targetEnd;
-  currentTime = targetStart;
-
-  currentSound = new Sound(url, '', error => {
+  loading = true;
+  publish({ ...idle, ...segment });
+  const instance = new Sound(url, '', error => {
+    if (instance !== sound) {
+      if (!error) instance.release();
+      return;
+    }
     if (error) {
-      console.error('Failed to load audio sound:', error);
+      console.warn('Audio load failed', error);
       stopAudioTrack();
       return;
     }
-
-    duration = currentSound.getDuration();
-
-    if (start > 0) {
-      currentSound.setCurrentTime(start);
-    }
-
-    currentSound.play(onPlaybackFinish);
-    isPlaying = true;
-    startProgressTimer();
-    notifyListeners();
+    loading = false;
+    publish({ ...state, duration: instance.getDuration() });
+    if (state.currentTime > 0) instance.setCurrentTime(state.currentTime);
+    play();
   });
-};
+  sound = instance;
+}
 
-const onPlaybackFinish = success => {
-  isPlaying = false;
-  stopProgressTimer();
-  if (!success) {
-    console.error('Audio playback failed during playback');
-  }
-  notifyListeners();
-};
-
-/**
- * Pauses playback
- */
-export const pauseAudioTrack = () => {
-  if (currentSound && isPlaying) {
-    currentSound.pause();
-    isPlaying = false;
-    stopProgressTimer();
-    notifyListeners();
-  }
-};
-
-/**
- * Seeks to position in seconds
- */
-export const seekAudioTrack = seconds => {
-  if (currentSound) {
-    currentSound.setCurrentTime(seconds);
-    currentTime = seconds;
-    notifyListeners();
-  }
-};
-
-/**
- * Stops playback and releases sound instance
- */
-export const stopAudioTrack = () => {
-  stopProgressTimer();
-  if (currentSound) {
-    try {
-      currentSound.stop();
-      currentSound.release();
-    } catch (err) {
-      console.error('Error releasing Sound instance:', err);
-    }
-    currentSound = null;
-    currentUrl = null;
-    isPlaying = false;
-    duration = 0;
-    currentTime = 0;
-    notifyListeners();
-  }
-};
+export function seekAudioTrack(seconds) {
+  if (!sound) return;
+  if (!loading) sound.setCurrentTime(seconds);
+  publish({ ...state, currentTime: seconds });
+}

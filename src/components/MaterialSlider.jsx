@@ -8,6 +8,7 @@ import MaterialDesignIcons from '@react-native-vector-icons/material-design-icon
 const MaterialSlider = ({
   value = 24,
   onValueChange,
+  onCommit = onValueChange,
   min = 16,
   max = 36,
   step = 1,
@@ -18,11 +19,11 @@ const MaterialSlider = ({
     theme.colors.primaryContainer || theme.colors.primary + '33';
 
   const decrease = () => {
-    if (value > min) onValueChange(value - step);
+    if (value > min) onCommit(value - step);
   };
 
   const increase = () => {
-    if (value < max) onValueChange(value + step);
+    if (value < max) onCommit(value + step);
   };
 
   return (
@@ -58,6 +59,7 @@ const MaterialSlider = ({
         step={step}
         value={value}
         onValueChange={onValueChange}
+        onSlidingComplete={onCommit}
         minimumTrackTintColor={theme.colors.primary}
         maximumTrackTintColor={theme.colors.outlineVariant}
         thumbTintColor={theme.colors.primary}

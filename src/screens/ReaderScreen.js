@@ -1,11 +1,5 @@
 // src/screens/ReaderScreen.js
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Animated,
   BackHandler,
@@ -15,6 +9,9 @@ import {
   View,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import useScrollToTop from '../utils/useScrollToTop';
+import useContent from '../utils/useContent';
+import ContentStatus from '../components/ContentStatus';
 import AppBar from '../components/AppBar';
 import BottomSheetModal from '../components/BottomSheetModal';
 import IconList from '../components/IconList';
@@ -25,53 +22,41 @@ import ScrolltoTopIcon from '../components/ScrolltoTopIcon';
 import ReaderParagraph from '../components/ReaderParagraph';
 import ReaderSubheading from '../components/ReaderSubheading';
 import ReaderAudioButton from '../components/ReaderAudioButton';
-import { dataHelper } from '../utils/dataUtils';
+
 import {
   getAvailableLanguages,
   getAvailableMeaningLanguages,
   getFontForLanguage,
-  hasMeaningsInContent,
 } from '../utils/readerUtils';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { stopAudioTrack } from '../services/audioService';
 import { CACHED_DATA_KEYS, SCREEN_NAMES } from '../utils/constants';
 
-import { useTheme } from '../contexts/themeContext';
+import { useTheme, useReaderFont } from '../contexts/themeContext';
 
 const LANGUAGE_MAPPER = { kn: 'Kannada', en: 'English' };
 
 const ReaderScreen = ({ route }) => {
   const { item, type } = route.params;
   const navigation = useNavigation();
-  const { theme, toggleTheme, showDarkSwitch, font, updateFont } = useTheme();
+  const { theme, toggleTheme, showDarkSwitch } = useTheme();
 
-  const [displayTitle, setDisplayTitle] = useState('');
-  const [readerData, setReaderData] = useState(null);
-  const [languages, setLanguages] = useState([]);
-  const [currentLanguage, setCurrentLanguage] = useState('kn');
+  const { font, previewFont, updateFont } = useReaderFont();
+  const state = useContent(item.title, item.dataUrl, SCREEN_NAMES.READER);
+  const readerData = state.data;
+  const displayTitle = readerData?.title || item.displayTitle || item.title;
+  const languages = useMemo(
+    () => getAvailableLanguages(readerData?.supportedLanguages),
+    [readerData],
+  );
+  const [selectedLanguage, setCurrentLanguage] = useState(null);
+  const currentLanguage = languages.includes(selectedLanguage)
+    ? selectedLanguage
+    : readerData?.defaultLanguage || 'kn';
   const [showLanguageModal, setShowLanguageModal] = useState(false);
-  const [showScrollIcon, setShowScrollIcon] = useState(false);
-
-  const listRef = useRef(null);
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(20)).current;
-
-  const toTop = () => {
-    listRef.current?.scrollToOffset({ offset: 0, animated: true });
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideAnim, {
-        toValue: 20,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-    ]).start(() => setShowScrollIcon(false));
-  };
+  const { listRef, visible, handleScroll, scrollToTop, animation } =
+    useScrollToTop();
 
   const [showMeanings, setShowMeanings] = useState(false);
   const [meaningLanguage, setMeaningLanguage] = useState(null);
@@ -106,12 +91,12 @@ const ReaderScreen = ({ route }) => {
     }
   };
 
-  // Check if reader data has meanings populated
-  const hasMeanings = useMemo(() => {
-    return hasMeaningsInContent(readerData);
-  }, [readerData]);
+  const meaningLanguages = useMemo(
+    () => getAvailableMeaningLanguages(readerData),
+    [readerData],
+  );
 
-  const [meaningLanguages, setMeaningLanguages] = useState([]);
+  const hasMeanings = meaningLanguages.length > 0;
 
   // 🔹 Right AppBar icons (max 3 icons; hide theme toggle if Meaning, Meaning Language, and Translate are all present)
   const rightIcons = useMemo(() => {
@@ -161,77 +146,6 @@ const ReaderScreen = ({ route }) => {
     languages,
   ]);
 
-  // 🔹 Fetch reader data adhering ONLY to the new schema
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const fetchedData = await dataHelper(
-          item?.title,
-          item?.dataUrl,
-          SCREEN_NAMES.READER,
-        );
-        if (fetchedData) {
-          setReaderData(fetchedData);
-          setDisplayTitle(
-            fetchedData.title || item?.displayTitle || item?.title,
-          );
-
-          const defaultLang = fetchedData.defaultLanguage || 'kn';
-          const availableLangs = getAvailableLanguages(
-            fetchedData.supportedLanguages,
-          );
-          const availableMeaningLangs =
-            getAvailableMeaningLanguages(fetchedData);
-
-          setLanguages(availableLangs);
-          setCurrentLanguage(defaultLang);
-          setMeaningLanguages(availableMeaningLangs);
-        }
-      } catch (error) {
-        console.error('Error fetching reader data:', error);
-      }
-    };
-
-    setDisplayTitle(item?.displayTitle || item?.title);
-    if (item?.dataUrl) fetchData();
-  }, [item]);
-
-  // ✅ Scroll listener for floating scroll-to-top button
-  const handleScroll = event => {
-    const offsetY = event.nativeEvent.contentOffset.y;
-    const shouldShow = offsetY > 250;
-
-    if (shouldShow && !showScrollIcon) {
-      setShowScrollIcon(true);
-      Animated.parallel([
-        Animated.timing(fadeAnim, {
-          toValue: 1,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-        Animated.timing(slideAnim, {
-          toValue: 0,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    } else if (!shouldShow && showScrollIcon) {
-      setShowScrollIcon(false);
-      Animated.parallel([
-        Animated.timing(fadeAnim, {
-          toValue: 0,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-        Animated.timing(slideAnim, {
-          toValue: 20,
-          duration: 250,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  };
-
   // ✅ Handle hardware back press cleanly & stop audio when leaving reader screen
   useFocusEffect(
     useCallback(() => {
@@ -279,7 +193,7 @@ const ReaderScreen = ({ route }) => {
       if (contentType === 'subheading') {
         return (
           <ReaderSubheading
-            item={contentItem}
+            title={contentItem.title}
             fontFamily={fontFamily}
             font={font}
           />
@@ -302,51 +216,55 @@ const ReaderScreen = ({ route }) => {
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <AppBar title={displayTitle} rightIcons={rightIcons} />
 
-      {/* 🎵 Top Audio Player (Full width) */}
-      <ReaderAudioButton
-        audioUrl={readerData?.audio?.url}
-        isTopPlayer={true}
-        title={item?.title}
-        displayTitle={displayTitle}
-      />
-
-      <MaterialSlider
-        value={font}
-        onValueChange={updateFont}
-        min={15}
-        max={30}
-        step={1}
-      />
-
-      <FlatList
-        ref={listRef}
-        data={readerData?.content}
-        keyExtractor={(_item, index) => index.toString()}
-        renderItem={renderItem}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 60 }}
-        showsVerticalScrollIndicator={false}
-        removeClippedSubviews
-        initialNumToRender={10}
-        windowSize={5}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
-        key={`${item?.title}-${currentLanguage}`}
-        ListEmptyComponent={<NoDataCard title="No content available" />}
-      />
-
-      {/* 🌟 Floating Scroll to Top Button */}
-      <Animated.View
-        style={{
-          opacity: fadeAnim,
-          transform: [{ translateY: slideAnim }],
-        }}
-      >
-        <ScrolltoTopIcon
-          visible={showScrollIcon}
-          onPress={toTop}
-          align="right"
+      <View style={styles.readingColumn}>
+        <ReaderAudioButton
+          audioUrl={readerData?.audio?.url}
+          isTopPlayer={true}
+          title={item?.title}
+          displayTitle={displayTitle}
         />
-      </Animated.View>
+
+        <MaterialSlider
+          value={font}
+          onValueChange={previewFont}
+          onCommit={updateFont}
+          min={15}
+          max={30}
+          step={1}
+        />
+
+        <ContentStatus state={state} />
+        <FlatList
+          ref={listRef}
+          data={readerData?.content}
+          keyExtractor={(_item, index) => index.toString()}
+          renderItem={renderItem}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 60 }}
+          showsVerticalScrollIndicator={false}
+          removeClippedSubviews
+          initialNumToRender={10}
+          windowSize={5}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
+          maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
+          key={item.dataUrl}
+          ListEmptyComponent={
+            readerData ? <NoDataCard title="No content available" /> : null
+          }
+        />
+
+        {/* 🌟 Floating Scroll to Top Button */}
+        <Animated.View
+          pointerEvents={visible ? 'box-none' : 'none'}
+          style={animation}
+        >
+          <ScrolltoTopIcon
+            visible={visible}
+            onPress={scrollToTop}
+            align="right"
+          />
+        </Animated.View>
+      </View>
 
       <BottomSheetModal
         title={'Choose Language'}
@@ -411,12 +329,7 @@ const ReaderScreen = ({ route }) => {
 };
 
 const styles = StyleSheet.create({
-  topControlRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingLeft: 8,
-    paddingRight: 8,
-  },
+  readingColumn: { flex: 1, width: '100%', maxWidth: 800, alignSelf: 'center' },
 });
 
 export default ReaderScreen;

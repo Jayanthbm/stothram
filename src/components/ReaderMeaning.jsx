@@ -10,8 +10,7 @@ import { useTheme } from '../contexts/themeContext';
  */
 const ReaderMeaning = memo(({ line, lines, font }) => {
   const { theme } = useTheme();
-  const fontSize = font ? Math.max(11, parseInt(font) - 4) : 13;
-
+  const fontSize = font ? Math.max(11, parseInt(font, 10) - 4) : 13;
 
   if (line) {
     return (
