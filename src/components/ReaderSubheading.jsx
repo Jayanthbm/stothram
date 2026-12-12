@@ -23,7 +23,7 @@ const ReaderSubheading = memo(({ title, fontFamily, font }) => {
       <MyText
         style={{
           ...(fontFamily && { fontFamily }),
-          fontSize: parseInt(font) + 2,
+          fontSize: parseInt(font, 10) + 2,
           textAlign: 'center',
           fontWeight: '500',
         }}

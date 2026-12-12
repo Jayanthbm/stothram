@@ -1,19 +1,20 @@
 // src/screens/HomeScreen.js
-
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   FlatList,
+  LayoutAnimation,
   View,
   StyleSheet,
-  LayoutAnimation,
   BackHandler,
 } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useTheme } from '../contexts/themeContext';
+import useContent from '../utils/useContent';
+import ContentStatus from '../components/ContentStatus';
 import AppBar from '../components/AppBar';
 import Card from '../components/Card';
 import { CACHED_DATA_KEYS, DATA_URLS, SCREEN_NAMES } from '../utils/constants';
-import { dataHelper, preFetcher } from '../utils/dataUtils';
+
 import BottomSheetModal from '../components/BottomSheetModal';
 import IconList from '../components/IconList';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
@@ -25,7 +26,13 @@ const HomeScreen = () => {
   const { theme, toggleTheme, showDarkSwitch } = useTheme();
   const navigation = useNavigation();
   const { columns, cardWidth, wide, gridWidth } = useGridLayout(3);
-  const [types, setTypes] = useState([]);
+  const state = useContent(
+    CACHED_DATA_KEYS.HOME,
+    DATA_URLS.HOME,
+    SCREEN_NAMES.HOME,
+    SCREEN_NAMES.LIST,
+  );
+  const types = state.data?.data;
   const [showExitModal, setShowExitModal] = useState(false);
 
   // 🔹 Right icons (theme + toggle view)
@@ -41,26 +48,6 @@ const HomeScreen = () => {
     return icons;
   }, [showDarkSwitch, toggleTheme, navigation]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const fetchedData = await dataHelper(
-          CACHED_DATA_KEYS.HOME,
-          DATA_URLS.HOME,
-          SCREEN_NAMES.HOME,
-        );
-        if (fetchedData) {
-          setTypes(fetchedData?.data || []);
-          preFetcher(fetchedData?.data, SCREEN_NAMES.LIST);
-          LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-        }
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      }
-    };
-    fetchData();
-  }, []);
-
   const handleTypePress = useCallback(
     type => {
       navigation.navigate(SCREEN_NAMES.LIST, { type, title: type.title });
@@ -68,35 +55,46 @@ const HomeScreen = () => {
     [navigation],
   );
 
-  const renderItem = ({ item, index }) => {
-    const isLastOdd =
-      columns === 2 && types.length % 2 !== 0 && index === types.length - 1;
-    const ICON_SIZE = Math.min(cardWidth * 0.5, 60);
+  const renderItem = useCallback(
+    ({ item, index }) => {
+      const isLastOdd =
+        columns === 2 && types.length % 2 !== 0 && index === types.length - 1;
+      const ICON_SIZE = Math.min(cardWidth * 0.5, 60);
 
-    return (
-      <Card
-        accessibilityRole="button"
-        accessibilityLabel={item.title}
-        style={{
-          width: isLastOdd ? gridWidth - GRID_GAP * 2 : cardWidth,
-          height: wide ? 164 : 130,
-          ...(wide && { marginVertical: 0 }),
-        }}
-        onPress={() => handleTypePress(item)}
-      >
-        <View style={styles.cardInner}>
-          <MaterialDesignIcons
-            name={item.icon_new}
-            size={ICON_SIZE}
-            color={theme.colors.primary}
-          />
-          <MyText style={[styles.title, wide && { fontSize: 18 }]}>
-            {item.title}
-          </MyText>
-        </View>
-      </Card>
-    );
-  };
+      return (
+        <Card
+          accessibilityRole="button"
+          accessibilityLabel={item.title}
+          style={{
+            width: isLastOdd ? gridWidth - GRID_GAP * 2 : cardWidth,
+            height: wide ? 164 : 130,
+            ...(wide && { marginVertical: 0 }),
+          }}
+          onPress={() => handleTypePress(item)}
+        >
+          <View style={styles.cardInner}>
+            <MaterialDesignIcons
+              name={item.icon_new}
+              size={ICON_SIZE}
+              color={theme.colors.primary}
+            />
+            <MyText style={[styles.title, wide && { fontSize: 18 }]}>
+              {item.title}
+            </MyText>
+          </View>
+        </Card>
+      );
+    },
+    [
+      columns,
+      types,
+      cardWidth,
+      gridWidth,
+      wide,
+      handleTypePress,
+      theme.colors.primary,
+    ],
+  );
 
   // ✅ Handle hardware back only when screen focused
   useFocusEffect(
@@ -118,6 +116,7 @@ const HomeScreen = () => {
     >
       <AppBar showBack={false} rightIcons={rightIcons} title="Stothram" />
 
+      <ContentStatus state={state} />
       <View style={styles.flexWrapper}>
         <View
           style={[

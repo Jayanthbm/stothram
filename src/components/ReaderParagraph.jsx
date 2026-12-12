@@ -5,7 +5,7 @@ import Card from './Card';
 import MyText from './MyText';
 import ReaderAudioButton from './ReaderAudioButton';
 import ReaderMeaning from './ReaderMeaning';
-import ReaderTransliteration from './ReaderTransliteration';
+
 import { resolveAudioData, resolveMeaningLines } from '../utils/readerUtils';
 
 /**
@@ -23,10 +23,9 @@ const ReaderParagraph = memo(
     showMeanings = false,
     meaningLanguage,
   }) => {
-    const lines = item.text || item.lines || [];
     const lineGap = fontFamily === 'brhknde' ? 17 : 14;
     const fontSize =
-      fontFamily === 'brhknde' ? parseInt(font) + 2 : parseInt(font);
+      fontFamily === 'brhknde' ? parseInt(font, 10) + 2 : parseInt(font, 10);
 
     // Determine lines to display based on current selected language
     const primaryText = item.text || item.lines || [];

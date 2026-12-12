@@ -1,7 +1,7 @@
 // src/components/PageTitle.jsx
 
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useTheme } from '../contexts/themeContext';
 import MyText from './MyText';
 

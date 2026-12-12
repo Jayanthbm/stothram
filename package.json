@@ -14,7 +14,8 @@
     "postinstall": "patch-package && echo '✅ Postinstall complete.'",
     "link": "npx react-native-asset",
     "gapk": "VERSION=$(node -p \"require('./package.json').version\") && cd android && ./gradlew assembleRelease && cd .. && mv android/app/build/outputs/apk/release/app-release.apk ~/Downloads/stothram_${VERSION}.apk",
-    "gaab": "VERSION=$(node -p \"require('./package.json').version\") && cd android && ./gradlew bundleRelease && cd .. && mv android/app/build/outputs/bundle/release/app-release.aab ~/Downloads/stothram_${VERSION}.aab"
+    "gaab": "VERSION=$(node -p \"require('./package.json').version\") && cd android && ./gradlew bundleRelease && cd .. && mv android/app/build/outputs/bundle/release/app-release.aab ~/Downloads/stothram_${VERSION}.aab",
+    "lint": "eslint App.jsx index.js src __tests__"
   },
   "codegenConfig": {
     "name": "stothram",

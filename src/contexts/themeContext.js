@@ -2,6 +2,7 @@
 import React, {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -11,6 +12,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { darkColors, lightColors } from '../theme/colors';
 
 const ThemeContext = createContext();
+const ReaderFontContext = createContext();
+export const useReaderFont = () => useContext(ReaderFontContext);
 
 export const ThemeProvider = ({ children }) => {
   // 🔹 System & defaults
@@ -81,7 +84,7 @@ export const ThemeProvider = ({ children }) => {
   }, [themeMode]);
 
   // ====== THEME MODE HANDLERS ======
-  const toggleTheme = async () => {
+  const toggleTheme = useCallback(async () => {
     const nextMode = themeMode === 'light' ? 'dark' : 'light';
     setThemeMode(nextMode);
     setTheme({
@@ -94,9 +97,9 @@ export const ThemeProvider = ({ children }) => {
     } catch (err) {
       console.warn('Error saving theme mode:', err);
     }
-  };
+  }, [themeMode]);
 
-  const setThemePreference = async mode => {
+  const setThemePreference = useCallback(async mode => {
     const colorScheme =
       mode === 'system' ? Appearance.getColorScheme() || 'light' : mode;
     setTheme({
@@ -110,10 +113,10 @@ export const ThemeProvider = ({ children }) => {
     } catch (err) {
       console.warn('Error saving theme mode:', err);
     }
-  };
+  }, []);
 
   // ====== VIEW TYPE ======
-  const toggleViewType = async () => {
+  const toggleViewType = useCallback(async () => {
     try {
       const next = viewType === 'card' ? 'list' : 'card';
       setViewType(next);
@@ -121,7 +124,7 @@ export const ThemeProvider = ({ children }) => {
     } catch (err) {
       console.warn('Error saving view type:', err);
     }
-  };
+  }, [viewType]);
 
   // ====== FONT ======
   const updateFont = async size => {
@@ -134,7 +137,7 @@ export const ThemeProvider = ({ children }) => {
   };
 
   // ====== SHOW DARK SWITCH ======
-  const toggleDarkSwitch = async () => {
+  const toggleDarkSwitch = useCallback(async () => {
     try {
       const next = !showDarkSwitch;
       setShowDarkSwitch(next);
@@ -142,10 +145,10 @@ export const ThemeProvider = ({ children }) => {
     } catch (err) {
       console.warn('Error saving dark switch setting:', err);
     }
-  };
+  }, [showDarkSwitch]);
 
   // ====== SHOW SLIDER ======
-  const toggleSlider = async () => {
+  const toggleSlider = useCallback(async () => {
     try {
       const next = !showSlider;
       setShowSlider(next);
@@ -153,7 +156,7 @@ export const ThemeProvider = ({ children }) => {
     } catch (err) {
       console.warn('Error saving slider setting:', err);
     }
-  };
+  }, [showSlider]);
 
   // ====== CONTEXT VALUE ======
 
@@ -165,19 +168,35 @@ export const ThemeProvider = ({ children }) => {
       setThemePreference,
       viewType,
       toggleViewType,
-      font,
-      updateFont,
+
       showDarkSwitch,
       toggleDarkSwitch,
       showSlider,
       toggleSlider,
     }),
-    [theme, themeMode, viewType, font, showDarkSwitch, showSlider],
+    [
+      theme,
+      themeMode,
+      viewType,
+      showDarkSwitch,
+      showSlider,
+      toggleTheme,
+      setThemePreference,
+      toggleViewType,
+      toggleDarkSwitch,
+      toggleSlider,
+    ],
   );
 
   if (!isLoaded) return null;
   return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>
+      <ReaderFontContext.Provider
+        value={{ font, previewFont: setFont, updateFont }}
+      >
+        {children}
+      </ReaderFontContext.Provider>
+    </ThemeContext.Provider>
   );
 };
 

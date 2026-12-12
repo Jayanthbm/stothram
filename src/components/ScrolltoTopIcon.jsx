@@ -31,6 +31,7 @@ const ScrolltoTopIcon = ({
 
   return (
     <TouchableOpacity
+      disabled={!visible}
       onPress={onPress}
       activeOpacity={0.7}
       style={{

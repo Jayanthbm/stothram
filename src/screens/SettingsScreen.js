@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import useContent from '../utils/useContent';
+import ContentStatus from '../components/ContentStatus';
 import AppBar from '../components/AppBar';
 import PageTitle from '../components/PageTitle';
 import IconList from '../components/IconList';
 import { useTheme } from '../contexts/themeContext';
 import MaterialSwitch from '../components/MaterialSwitch';
 import {
-  dataHelper,
+  clearContentCache,
   getApiUrl,
   getCacheThresholds,
   getItem,
@@ -37,7 +39,7 @@ import MaterialDesignIcons from '@react-native-vector-icons/material-design-icon
 import Card from '../components/Card';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import MyText from '../components/MyText';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import { Alert } from 'react-native';
 import BottomSheetModal from '../components/BottomSheetModal';
 import RNRestart from 'react-native-restart';
@@ -80,7 +82,12 @@ const formatCacheLabel = value => {
 const SettingsScreen = () => {
   const { theme, toggleTheme, showDarkSwitch, toggleDarkSwitch } = useTheme();
   const navigation = useNavigation();
-  const [contributions, setContributions] = useState([]);
+  const state = useContent(
+    CACHED_DATA_KEYS.SETTINGS,
+    DATA_URLS.SETTINGS,
+    SCREEN_NAMES.SETTINGS,
+  );
+  const contributions = state.data?.contributions || [];
 
   const [devMenu, setDevMenu] = useState(false);
   const [showEnvModal, setShowEnvModal] = useState(false);
@@ -96,19 +103,6 @@ const SettingsScreen = () => {
 
   const fetchData = useCallback(async () => {
     try {
-      const fetchedData = await dataHelper(
-        CACHED_DATA_KEYS.SETTINGS,
-        DATA_URLS.SETTINGS,
-        SCREEN_NAMES.SETTINGS,
-      );
-      // Update state with fetched contributions
-      if (fetchedData) {
-        setContributions(
-          Array.isArray(fetchedData?.contributions)
-            ? fetchedData.contributions
-            : [],
-        );
-      }
       const devValue = (await getItem(CACHED_DATA_KEYS.DEVMENU)) || '0';
       setDevMenu(devValue === '1');
       const env = (await getItem(CACHED_DATA_KEYS.ENV)) || 'prod';
@@ -198,29 +192,10 @@ const SettingsScreen = () => {
 
   const clearLastFetchCache = async (force = false, shouldRestart = true) => {
     try {
-      const keys = await AsyncStorage.getAllKeys();
-
-      let keysToPreserve = [
-        CACHED_DATA_KEYS.DEVMENU,
-        CACHED_DATA_KEYS.ENV,
-        CACHED_DATA_KEYS.CACHE_THRESHOLDS,
-        CACHED_DATA_KEYS.API_URL,
-        CACHED_DATA_KEYS.API_URL_EDIT_MENU,
-        CACHED_DATA_KEYS.DATA_URLS,
-      ];
-
-      if (!force) {
-        keysToPreserve.push(CACHED_DATA_KEYS.SETTINGS);
-        keysToPreserve.push(`${CACHED_DATA_KEYS.SETTINGS}_lastFetchTime`);
-      }
-      const keysToRemove = keys.filter(key => !keysToPreserve.includes(key));
-
-      if (keysToRemove.length > 0) {
-        await AsyncStorage.removeMany(keysToRemove);
-      }
+      const count = await clearContentCache(force);
       const message = force
-        ? `${keysToRemove.length} entries removed`
-        : `${keysToRemove.length} entries removed (Settings preserved)`;
+        ? `${count} entries removed`
+        : `${count} entries removed (Settings preserved)`;
       if (Platform.OS === 'android') {
         ToastAndroid.show(message, ToastAndroid.SHORT);
       } else {
@@ -292,7 +267,7 @@ const SettingsScreen = () => {
   };
 
   const handleSaveApiUrl = async () => {
-    if (!inputApiUrl || !inputApiUrl.trim()) {
+    if (!/^https?:\/\/[^\s?#]+$/i.test(inputApiUrl.trim())) {
       Alert.alert('Invalid URL', 'Please enter a valid API URL');
       return;
     }
@@ -359,6 +334,7 @@ const SettingsScreen = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 60 }}
       >
+        <ContentStatus state={state} />
         <PageTitle title="General Settings" />
         <IconList
           keyName="mode"
@@ -488,8 +464,8 @@ const SettingsScreen = () => {
               keyName="cache-setting"
               leftIcon="cog-sync-outline"
               title="Settings Screen Cache"
-              subtitle={`Current: ${formatCacheLabel(thresholds.SETTING)}`}
-              onPress={() => setSelectedScreenForThreshold('SETTING')}
+              subtitle={`Current: ${formatCacheLabel(thresholds.SETTINGS)}`}
+              onPress={() => setSelectedScreenForThreshold('SETTINGS')}
             />
           </>
         )}
