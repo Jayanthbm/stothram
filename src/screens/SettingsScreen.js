@@ -349,7 +349,13 @@ const SettingsScreen = () => {
     <>
       <AppBar title="Settings" />
       <ScrollView
-        style={{ paddingHorizontal: 16, paddingTop: 8 }}
+        style={{
+          width: '100%',
+          maxWidth: 720,
+          alignSelf: 'center',
+          paddingHorizontal: 16,
+          paddingTop: 8,
+        }}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 60 }}
       >

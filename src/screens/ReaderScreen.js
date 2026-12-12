@@ -302,51 +302,52 @@ const ReaderScreen = ({ route }) => {
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <AppBar title={displayTitle} rightIcons={rightIcons} />
 
-      {/* 🎵 Top Audio Player (Full width) */}
-      <ReaderAudioButton
-        audioUrl={readerData?.audio?.url}
-        isTopPlayer={true}
-        title={item?.title}
-        displayTitle={displayTitle}
-      />
-
-      <MaterialSlider
-        value={font}
-        onValueChange={updateFont}
-        min={15}
-        max={30}
-        step={1}
-      />
-
-      <FlatList
-        ref={listRef}
-        data={readerData?.content}
-        keyExtractor={(_item, index) => index.toString()}
-        renderItem={renderItem}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 60 }}
-        showsVerticalScrollIndicator={false}
-        removeClippedSubviews
-        initialNumToRender={10}
-        windowSize={5}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
-        key={`${item?.title}-${currentLanguage}`}
-        ListEmptyComponent={<NoDataCard title="No content available" />}
-      />
-
-      {/* 🌟 Floating Scroll to Top Button */}
-      <Animated.View
-        style={{
-          opacity: fadeAnim,
-          transform: [{ translateY: slideAnim }],
-        }}
-      >
-        <ScrolltoTopIcon
-          visible={showScrollIcon}
-          onPress={toTop}
-          align="right"
+      <View style={styles.readingColumn}>
+        <ReaderAudioButton
+          audioUrl={readerData?.audio?.url}
+          isTopPlayer={true}
+          title={item?.title}
+          displayTitle={displayTitle}
         />
-      </Animated.View>
+
+        <MaterialSlider
+          value={font}
+          onValueChange={updateFont}
+          min={15}
+          max={30}
+          step={1}
+        />
+
+        <FlatList
+          ref={listRef}
+          data={readerData?.content}
+          keyExtractor={(_item, index) => index.toString()}
+          renderItem={renderItem}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 60 }}
+          showsVerticalScrollIndicator={false}
+          removeClippedSubviews
+          initialNumToRender={10}
+          windowSize={5}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
+          key={`${item?.title}-${currentLanguage}`}
+          ListEmptyComponent={<NoDataCard title="No content available" />}
+        />
+
+        {/* 🌟 Floating Scroll to Top Button */}
+        <Animated.View
+          style={{
+            opacity: fadeAnim,
+            transform: [{ translateY: slideAnim }],
+          }}
+        >
+          <ScrolltoTopIcon
+            visible={showScrollIcon}
+            onPress={toTop}
+            align="right"
+          />
+        </Animated.View>
+      </View>
 
       <BottomSheetModal
         title={'Choose Language'}
@@ -411,6 +412,7 @@ const ReaderScreen = ({ route }) => {
 };
 
 const styles = StyleSheet.create({
+  readingColumn: { flex: 1, width: '100%', maxWidth: 800, alignSelf: 'center' },
   topControlRow: {
     flexDirection: 'row',
     alignItems: 'center',

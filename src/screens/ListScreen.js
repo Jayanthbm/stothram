@@ -9,7 +9,6 @@ import React, {
 import {
   Animated,
   BackHandler,
-  Dimensions,
   FlatList,
   LayoutAnimation,
   StyleSheet,
@@ -29,16 +28,14 @@ import ScrolltoTopIcon from '../components/ScrolltoTopIcon';
 import MyText from '../components/MyText';
 import Chip from '../components/Chip';
 
-const { width } = Dimensions.get('window');
-const CARD_MARGIN = 12;
-const GRID_CARD_WIDTH = (width - CARD_MARGIN * 3) / 2;
-const GRID_CARD_HEIGHT = 130;
+import useGridLayout, { GRID_GAP } from '../utils/useGridLayout';
 
 const ListScreen = ({ route }) => {
   const { type } = route.params;
   const { viewType, theme, toggleViewType, showDarkSwitch, toggleTheme } =
     useTheme();
   const navigation = useNavigation();
+  const { columns, cardWidth, wide, gridWidth } = useGridLayout();
   const listRef = useRef(null);
 
   const [title, setTitle] = useState('');
@@ -136,7 +133,11 @@ const ListScreen = ({ route }) => {
     ) : (
       <Card
         onPress={() => handleItemClick(item)}
-        style={{ width: GRID_CARD_WIDTH, height: GRID_CARD_HEIGHT }}
+        style={{
+          width: cardWidth,
+          height: wide ? 160 : 130,
+          ...(wide && { marginVertical: 0 }),
+        }}
       >
         <View style={styles.cardGridContent}>
           <View style={styles.chipContainer}>
@@ -147,7 +148,7 @@ const ListScreen = ({ route }) => {
             size={60}
             color={theme.colors.primary}
           />
-          <MyText style={styles.gridTitle}>
+          <MyText numberOfLines={wide ? 2 : 1} style={styles.gridTitle}>
             {item.displayTitle || item.title}
           </MyText>
         </View>
@@ -230,67 +231,75 @@ const ListScreen = ({ route }) => {
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <AppBar title={title} rightIcons={rightIcons} />
 
-      <View style={styles.searchWrapper}>
-        <SearchBar
-          placeholder={`Search ${title}`}
-          value={searchValue}
-          onChangeText={handleSearch}
-          onClear={() => setSearchValue('')}
-        />
-      </View>
-
-      {rendered && filteredData.length === 0 && (
-        <NoDataCard
-          title={`No data found in ${title}`}
-          onActionPress={() => {
-            setSearchValue('');
-            handleSearch('');
-          }}
-        />
-      )}
-
-      <FlatList
-        ref={listRef}
-        data={filteredData}
-        keyExtractor={(item, index) => `${item.id ?? item.title}-${index}`}
-        numColumns={viewType === 'list' ? 1 : 2}
-        renderItem={renderItem}
-        columnWrapperStyle={viewType === 'list' ? null : styles.gridRow}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-        key={viewType}
-        removeClippedSubviews={false}
-        initialNumToRender={10}
-        windowSize={5}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
-      />
-
-      {/* 🧭 Scroll to Top Button with Fade + Slide */}
-      <Animated.View
+      <View
         style={{
-          opacity: fadeAnim,
-          transform: [{ translateY: slideAnim }],
+          flex: 1,
+          alignSelf: 'center',
+          width: viewType === 'list' ? Math.min(gridWidth, 820) : gridWidth,
         }}
       >
-        <ScrolltoTopIcon
-          visible={showScrollIcon}
-          onPress={scrollToTop}
-          align={viewType === 'list' ? 'right' : 'center'}
+        <View style={styles.searchWrapper}>
+          <SearchBar
+            placeholder={`Search ${title}`}
+            value={searchValue}
+            onChangeText={handleSearch}
+            onClear={() => setSearchValue('')}
+          />
+        </View>
+
+        {rendered && filteredData.length === 0 && (
+          <NoDataCard
+            title={`No data found in ${title}`}
+            onActionPress={() => {
+              setSearchValue('');
+              handleSearch('');
+            }}
+          />
+        )}
+
+        <FlatList
+          ref={listRef}
+          data={filteredData}
+          keyExtractor={(item, index) => `${item.id ?? item.title}-${index}`}
+          numColumns={viewType === 'list' ? 1 : columns}
+          renderItem={renderItem}
+          columnWrapperStyle={viewType === 'list' ? null : styles.gridRow}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          key={viewType === 'list' ? 'list' : columns}
+          removeClippedSubviews={false}
+          initialNumToRender={10}
+          windowSize={5}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
         />
-      </Animated.View>
+
+        {/* 🧭 Scroll to Top Button with Fade + Slide */}
+        <Animated.View
+          style={{
+            opacity: fadeAnim,
+            transform: [{ translateY: slideAnim }],
+          }}
+        >
+          <ScrolltoTopIcon
+            visible={showScrollIcon}
+            onPress={scrollToTop}
+            align={viewType === 'list' ? 'right' : 'center'}
+          />
+        </Animated.View>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   listContent: {
-    paddingHorizontal: CARD_MARGIN,
-    paddingBottom: CARD_MARGIN * 2,
+    paddingHorizontal: GRID_GAP,
+    paddingBottom: GRID_GAP * 2,
   },
   gridRow: {
-    justifyContent: 'space-between',
-    marginBottom: CARD_MARGIN,
+    columnGap: GRID_GAP,
+    marginBottom: GRID_GAP,
   },
   cardGridContent: {
     flex: 1,
@@ -303,6 +312,7 @@ const styles = StyleSheet.create({
     left: 1,
   },
   gridTitle: {
+    textAlign: 'center',
     marginTop: 6,
     fontSize: 16,
     fontWeight: '700',

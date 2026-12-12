@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import {
   Animated,
   Modal,
+  ScrollView,
   TouchableWithoutFeedback,
   View,
   Platform,
@@ -52,6 +53,7 @@ const BottomSheetModal = ({ visible = false, closeModal, title, children }) => {
   return (
     <Modal
       visible={visible}
+      supportedOrientations={['portrait', 'portrait-upside-down', 'landscape']}
       transparent
       animationType="none"
       onRequestClose={closeModal}
@@ -90,7 +92,9 @@ const BottomSheetModal = ({ visible = false, closeModal, title, children }) => {
 
         {title ? <PageTitle title={title} /> : null}
 
-        <View style={styles.content}>{children}</View>
+        <ScrollView style={styles.content} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
       </Animated.View>
     </Modal>
   );
@@ -104,6 +108,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
+    maxWidth: 560,
+    maxHeight: '90%',
+    alignSelf: 'center',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: 20,

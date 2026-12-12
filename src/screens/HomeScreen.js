@@ -5,7 +5,6 @@ import {
   FlatList,
   View,
   StyleSheet,
-  Dimensions,
   LayoutAnimation,
   BackHandler,
 } from 'react-native';
@@ -20,14 +19,12 @@ import IconList from '../components/IconList';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
 import MyText from '../components/MyText';
 
-const { width } = Dimensions.get('window');
-const CARD_MARGIN = 12;
-const CARD_WIDTH = (width - CARD_MARGIN * 3) / 2;
-const CARD_HEIGHT = 130;
+import useGridLayout, { GRID_GAP } from '../utils/useGridLayout';
 
 const HomeScreen = () => {
   const { theme, toggleTheme, showDarkSwitch } = useTheme();
   const navigation = useNavigation();
+  const { columns, cardWidth, wide, gridWidth } = useGridLayout(3);
   const [types, setTypes] = useState([]);
   const [showExitModal, setShowExitModal] = useState(false);
 
@@ -72,33 +69,30 @@ const HomeScreen = () => {
   );
 
   const renderItem = ({ item, index }) => {
-    const isLastOdd = types.length % 2 !== 0 && index === types.length - 1;
-    const ICON_SIZE = Math.min(CARD_WIDTH * 0.5, 60);
+    const isLastOdd =
+      columns === 2 && types.length % 2 !== 0 && index === types.length - 1;
+    const ICON_SIZE = Math.min(cardWidth * 0.5, 60);
 
     return (
       <Card
         accessibilityRole="button"
         accessibilityLabel={item.title}
         style={{
-          width: isLastOdd ? width - CARD_MARGIN * 2 : CARD_WIDTH,
-          height: CARD_HEIGHT,
+          width: isLastOdd ? gridWidth - GRID_GAP * 2 : cardWidth,
+          height: wide ? 164 : 130,
+          ...(wide && { marginVertical: 0 }),
         }}
         onPress={() => handleTypePress(item)}
       >
-        <View
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
+        <View style={styles.cardInner}>
           <MaterialDesignIcons
             name={item.icon_new}
             size={ICON_SIZE}
             color={theme.colors.primary}
           />
-          <MyText style={styles.title}>{item.title}</MyText>
+          <MyText style={[styles.title, wide && { fontSize: 18 }]}>
+            {item.title}
+          </MyText>
         </View>
       </Card>
     );
@@ -125,16 +119,26 @@ const HomeScreen = () => {
       <AppBar showBack={false} rightIcons={rightIcons} title="Stothram" />
 
       <View style={styles.flexWrapper}>
-        <View style={styles.bottomAlign}>
+        <View
+          style={[
+            styles.bottomAlign,
+            { width: gridWidth },
+            wide && styles.wideGrid,
+          ]}
+        >
           <FlatList
             data={types}
             keyExtractor={(item, index) =>
               item.id?.toString() || `key-${index}`
             }
             renderItem={renderItem}
-            numColumns={2}
+            key={columns}
+            numColumns={columns}
             columnWrapperStyle={styles.row}
-            contentContainerStyle={styles.listContent}
+            contentContainerStyle={[
+              styles.listContent,
+              wide && styles.centered,
+            ]}
             showsVerticalScrollIndicator={false}
             initialNumToRender={6}
             windowSize={10}
@@ -200,21 +204,23 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
   },
-  listContent: { paddingHorizontal: CARD_MARGIN, paddingBottom: 60 },
+  listContent: { paddingHorizontal: GRID_GAP, paddingBottom: 60 },
   row: {
     justifyContent: 'space-between',
-    marginBottom: CARD_MARGIN,
+    marginBottom: GRID_GAP,
   },
   bottomAlign: {
     alignSelf: 'center',
-    width: '100%',
     marginBottom: 20,
   },
-  cardInner: {
-    flex: 1,
+  wideGrid: { flex: 1, marginBottom: 0 },
+  centered: {
+    flexGrow: 1,
+    paddingVertical: GRID_GAP,
+    paddingBottom: 0,
     justifyContent: 'center',
-    alignItems: 'center',
   },
+  cardInner: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   title: {
     marginTop: 6,
     fontSize: 15,
