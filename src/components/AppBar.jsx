@@ -10,11 +10,21 @@ import MyText from './MyText';
 const ICON_SIZE = 26;
 const ICON_TOUCH = 44;
 
-const AppBar = ({ showBack = true, title = 'Stothram', rightIcons = [] }) => {
+const AppBar = ({
+  showBack = true,
+  title = 'Stothram',
+  titleNode,
+  rightIcons = [],
+  onBackPress,
+}) => {
   const navigation = useNavigation();
   const { theme } = useTheme();
 
-  const onBackPress = () => {
+  const handleBackPress = () => {
+    if (onBackPress) {
+      onBackPress();
+      return;
+    }
     if (navigation.canGoBack()) navigation.goBack();
   };
 
@@ -37,7 +47,7 @@ const AppBar = ({ showBack = true, title = 'Stothram', rightIcons = [] }) => {
       <View style={[styles.sideSection]}>
         {showBack ? (
           <Pressable
-            onPress={onBackPress}
+            onPress={handleBackPress}
             android_ripple={{ color: ripple, borderless: true }}
             style={({ pressed }) => [
               styles.iconButton,
@@ -58,17 +68,19 @@ const AppBar = ({ showBack = true, title = 'Stothram', rightIcons = [] }) => {
 
       {/* TITLE */}
       <View style={styles.titleContainer}>
-        <MyText
-          style={[
-            styles.title,
-            {
-              marginLeft: showBack ? 4 : 0,
-            },
-          ]}
-          ellipsizeMode="middle"
-        >
-          {title}
-        </MyText>
+        {titleNode || (
+          <MyText
+            style={[
+              styles.title,
+              {
+                marginLeft: showBack ? 4 : 0,
+              },
+            ]}
+            ellipsizeMode="middle"
+          >
+            {title}
+          </MyText>
+        )}
       </View>
 
       {/* RIGHT SECTION */}

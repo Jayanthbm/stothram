@@ -7,6 +7,7 @@ import ReaderAudioButton from './ReaderAudioButton';
 import ReaderMeaning from './ReaderMeaning';
 
 import { resolveAudioData, resolveMeaningLines } from '../utils/readerUtils';
+import { useTheme } from '../contexts/themeContext';
 
 /**
  * ReaderParagraph
@@ -22,7 +23,11 @@ const ReaderParagraph = memo(
     currentLanguage,
     showMeanings = false,
     meaningLanguage,
+    highlight,
+    blockIndex,
+    onLineLayout,
   }) => {
+    const { theme } = useTheme();
     const lineGap = fontFamily === 'brhknde' ? 17 : 14;
     const fontSize =
       fontFamily === 'brhknde' ? parseInt(font, 10) + 2 : parseInt(font, 10);
@@ -73,8 +78,35 @@ const ReaderParagraph = memo(
             }
           }
 
+          const isHighlighted = highlight?.lines?.includes(index);
+          const isActiveHighlight =
+            isHighlighted && highlight?.activeLine === index;
+
           return line?.trim() ? (
-            <View key={index} style={{ marginBottom: 4 }}>
+            <View
+              key={index}
+              onLayout={
+                onLineLayout && blockIndex != null
+                  ? event =>
+                      onLineLayout(
+                        blockIndex,
+                        index,
+                        event.nativeEvent.layout.y,
+                      )
+                  : undefined
+              }
+              style={{
+                marginBottom: 4,
+                ...(isHighlighted && {
+                  backgroundColor: isActiveHighlight
+                    ? theme.colors.warningContainer
+                    : theme.colors.primaryContainer,
+                  borderRadius: 6,
+                  paddingHorizontal: 4,
+                  marginHorizontal: -4,
+                }),
+              }}
+            >
               <MyText
                 ellipsizeMode="none"
                 style={{

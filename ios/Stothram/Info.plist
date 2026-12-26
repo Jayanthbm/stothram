@@ -35,7 +35,7 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string/>
-		<key>RCTNewArchEnabled</key>
+	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
@@ -61,6 +61,8 @@
 		<string>brhknde.ttf</string>
 		<string>NotoSans.ttf</string>
 		<string>NudiParijathaBold.ttf</string>
+		<string>NP.ttf</string>
+		<string>NPB.ttf</string>
 	</array>
 	<key>RCTUseAssetCatalog</key>
 	<true/>

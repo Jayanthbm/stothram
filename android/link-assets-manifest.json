@@ -14,6 +14,14 @@
       "sha1": "5a00d6653faa9ee0cbadf52357d0c469a871596b"
     },
     {
+      "path": "src/assets/fonts/NP.ttf",
+      "sha1": "700658f1813d169b08372f6121193746cad7926c"
+    },
+    {
+      "path": "src/assets/fonts/NPB.ttf",
+      "sha1": "d564691d7a657d62d4e00b197189926856279983"
+    },
+    {
       "path": "src/assets/fonts/NudiParijathaBold.ttf",
       "sha1": "076b1fd2d2c5e4979281cf1feedbe9303c6de8b0"
     }

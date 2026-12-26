@@ -8,13 +8,19 @@ import { useTheme } from '../contexts/themeContext';
  * ReaderSubheading
  * Renders centered subheadings with appropriate font styles.
  */
-const ReaderSubheading = memo(({ title, fontFamily, font }) => {
+const ReaderSubheading = memo(({ title, fontFamily, font, highlight }) => {
   const { theme } = useTheme();
+  const isHighlighted = highlight?.lines?.includes(0);
+  const isActiveHighlight = isHighlighted && highlight?.activeLine === 0;
 
   return (
     <Card
       style={{
-        backgroundColor: theme.colors.surfaceVariant,
+        backgroundColor: isHighlighted
+          ? isActiveHighlight
+            ? theme.colors.warningContainer
+            : theme.colors.primaryContainer
+          : theme.colors.surfaceVariant,
         padding: 2,
         marginVertical: 4,
       }}

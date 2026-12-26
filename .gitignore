@@ -84,3 +84,6 @@ yarn-error.log
 .codegraph
 # Xcode archive
 *.xcarchive
+
+# Freebuff
+.freebuff

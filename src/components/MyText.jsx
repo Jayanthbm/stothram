@@ -56,7 +56,10 @@ const MyText = ({
     }
   });
 
-  if (properStyles.fontFamily === 'NudiParijathaBold') {
+  if (
+    properStyles.fontFamily === 'NudiParijathaBold' ||
+    properStyles.fontFamily === 'NPB'
+  ) {
     properStyles.fontWeight =
       properStyles.fontWeight < 600 ? properStyles.fontWeight : 600;
   }
