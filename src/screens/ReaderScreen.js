@@ -1,9 +1,10 @@
 // src/screens/ReaderScreen.js
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   BackHandler,
   FlatList,
+  Keyboard,
   LayoutAnimation,
   StyleSheet,
   View,
@@ -22,12 +23,15 @@ import ScrolltoTopIcon from '../components/ScrolltoTopIcon';
 import ReaderParagraph from '../components/ReaderParagraph';
 import ReaderSubheading from '../components/ReaderSubheading';
 import ReaderAudioButton from '../components/ReaderAudioButton';
+import SearchBar from '../components/SearchBar';
+import MyText from '../components/MyText';
 
 import {
   getAvailableLanguages,
   getAvailableMeaningLanguages,
   getFontForLanguage,
 } from '../utils/readerUtils';
+import { buildSearchIndex, searchIndex } from '../utils/readerSearch';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { stopAudioTrack } from '../services/audioService';
@@ -36,6 +40,9 @@ import { CACHED_DATA_KEYS, SCREEN_NAMES } from '../utils/constants';
 import { useTheme, useReaderFont } from '../contexts/themeContext';
 
 const LANGUAGE_MAPPER = { kn: 'Kannada', en: 'English' };
+// Card marginTop + padding before the line content.
+const CARD_TOP_INSET = 24;
+const SEARCH_DEBOUNCE_MS = 150;
 
 const ReaderScreen = ({ route }) => {
   const { item, type } = route.params;
@@ -62,6 +69,15 @@ const ReaderScreen = ({ route }) => {
   const [meaningLanguage, setMeaningLanguage] = useState(null);
   const [showMeaningLanguageModal, setShowMeaningLanguageModal] =
     useState(false);
+
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [activeMatchIndex, setActiveMatchIndex] = useState(0);
+  const blockLayoutsRef = useRef({});
+  const lineLayoutsRef = useRef({});
+  const activeMatchRef = useRef(null);
+  const scrollTimerRef = useRef(null);
 
   // Load saved meaning language on mount
   useEffect(() => {
@@ -98,7 +114,156 @@ const ReaderScreen = ({ route }) => {
 
   const hasMeanings = meaningLanguages.length > 0;
 
-  // 🔹 Right AppBar icons (max 3 icons; hide theme toggle if Meaning, Meaning Language, and Translate are all present)
+  // 🔹 Search index for the currently displayed text
+  const searchContentIndex = useMemo(
+    () => buildSearchIndex(readerData?.content, currentLanguage),
+    [readerData?.content, currentLanguage],
+  );
+
+  useEffect(() => {
+    blockLayoutsRef.current = {};
+    lineLayoutsRef.current = {};
+  }, [readerData?.content, currentLanguage]);
+
+  useEffect(() => {
+    const timer = setTimeout(
+      () => setDebouncedQuery(searchValue),
+      SEARCH_DEBOUNCE_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [searchValue]);
+
+  const matches = useMemo(
+    () => searchIndex(searchContentIndex, debouncedQuery),
+    [searchContentIndex, debouncedQuery],
+  );
+
+  useEffect(() => {
+    setActiveMatchIndex(0);
+  }, [debouncedQuery, searchContentIndex]);
+
+  const safeActiveMatchIndex = matches.length
+    ? Math.min(activeMatchIndex, matches.length - 1)
+    : 0;
+  const activeMatch = matches[safeActiveMatchIndex] || null;
+
+  useEffect(() => {
+    activeMatchRef.current = activeMatch;
+  }, [activeMatch]);
+
+  useEffect(
+    () => () => {
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    },
+    [],
+  );
+
+  const scrollToMatchByOffset = useCallback(match => {
+    const list = listRef.current;
+    if (!list || !match) return false;
+    const blockY = blockLayoutsRef.current[match.blockIndex];
+    if (blockY == null) return false;
+    const lineY =
+      lineLayoutsRef.current[`${match.blockIndex}:${match.lineIndex}`];
+    const offset = Math.max(
+      0,
+      blockY + (lineY != null ? CARD_TOP_INSET + lineY : 0) - 140,
+    );
+    list.scrollToOffset({ offset, animated: true });
+    return true;
+  }, [listRef]);
+
+  const scrollToMatch = useCallback(
+    match => {
+      if (!match) return;
+      if (scrollToMatchByOffset(match)) return;
+      listRef.current?.scrollToIndex({
+        index: match.blockIndex,
+        animated: true,
+        viewPosition: 0.15,
+      });
+    },
+    [scrollToMatchByOffset, listRef],
+  );
+
+  const onScrollToIndexFailed = useCallback(
+    info => {
+      const list = listRef.current;
+      if (!list) return;
+      list.scrollToOffset({
+        offset: info.averageItemLength * info.index,
+        animated: false,
+      });
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = setTimeout(() => {
+        const match = activeMatchRef.current;
+        if (
+          match &&
+          match.blockIndex === info.index &&
+          scrollToMatchByOffset(match)
+        ) {
+          return;
+        }
+        listRef.current?.scrollToIndex({
+          index: info.index,
+          animated: true,
+          viewPosition: 0.15,
+        });
+      }, 180);
+    },
+    [scrollToMatchByOffset, listRef],
+  );
+
+  // Jump to the active match when the query or active match changes
+  useEffect(() => {
+    if (!searchOpen || !debouncedQuery || !activeMatch) return;
+    const timer = setTimeout(() => scrollToMatch(activeMatch), 60);
+    return () => clearTimeout(timer);
+  }, [searchOpen, debouncedQuery, activeMatch, scrollToMatch]);
+
+  const highlightByBlock = useMemo(() => {
+    const map = new Map();
+    if (!debouncedQuery) return map;
+    matches.forEach(match => {
+      let entry = map.get(match.blockIndex);
+      if (!entry) {
+        entry = { lines: [], activeLine: -1 };
+        map.set(match.blockIndex, entry);
+      }
+      entry.lines.push(match.lineIndex);
+    });
+    if (activeMatch) {
+      const entry = map.get(activeMatch.blockIndex);
+      if (entry) entry.activeLine = activeMatch.lineIndex;
+    }
+    return map;
+  }, [matches, activeMatch, debouncedQuery]);
+
+  const closeSearch = useCallback(() => {
+    Keyboard.dismiss();
+    setSearchOpen(false);
+    setSearchValue('');
+    setDebouncedQuery('');
+    setActiveMatchIndex(0);
+  }, []);
+
+  const jumpMatch = useCallback(
+    delta => {
+      if (!matches.length) return;
+      Keyboard.dismiss();
+      setActiveMatchIndex(prev => {
+        const current = Math.min(prev, matches.length - 1);
+        return (current + delta + matches.length) % matches.length;
+      });
+    },
+    [matches.length],
+  );
+
+  const handleLineLayout = useCallback((blockIndex, lineIndex, y) => {
+    lineLayoutsRef.current[`${blockIndex}:${lineIndex}`] = y;
+  }, []);
+
+  // 🔹 Right AppBar icons (hide theme toggle if all feature icons are present)
   const rightIcons = useMemo(() => {
     const icons = [];
     const hasMeaningLangIcon = hasMeanings && meaningLanguages.length > 1;
@@ -135,8 +300,9 @@ const ReaderScreen = ({ route }) => {
       });
     }
 
-    // Ensure maximum 3 icons strictly
-    return icons.slice(0, 3);
+    icons.push({ iconName: 'magnify', onPress: () => setSearchOpen(true) });
+
+    return icons.slice(0, 4);
   }, [
     showDarkSwitch,
     toggleTheme,
@@ -146,10 +312,23 @@ const ReaderScreen = ({ route }) => {
     languages,
   ]);
 
+  const searchHeaderIcons = useMemo(
+    () => [
+      { iconName: 'chevron-up', onPress: () => jumpMatch(-1) },
+      { iconName: 'chevron-down', onPress: () => jumpMatch(1) },
+      { iconName: 'close', onPress: closeSearch },
+    ],
+    [jumpMatch, closeSearch],
+  );
+
   // ✅ Handle hardware back press cleanly & stop audio when leaving reader screen
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
+        if (searchOpen) {
+          closeSearch();
+          return true;
+        }
         stopAudioTrack();
         if (navigation.canGoBack()) navigation.goBack();
         else navigation.navigate(SCREEN_NAMES.LIST, { type });
@@ -163,21 +342,23 @@ const ReaderScreen = ({ route }) => {
         sub.remove();
         stopAudioTrack();
       };
-    }, [navigation, type]),
+    }, [navigation, type, searchOpen, closeSearch]),
   );
 
   // 🔹 Render item callback using modular components
   const renderItem = useCallback(
-    ({ item: contentItem }) => {
+    ({ item: contentItem, index }) => {
       const contentType = contentItem.type || 'paragraph';
       const fontFamily = getFontForLanguage(
         readerData?.fonts,
         currentLanguage,
         contentType,
       );
+      const highlight = highlightByBlock.get(index);
 
+      let content = null;
       if (contentType === 'paragraph') {
-        return (
+        content = (
           <ReaderParagraph
             item={contentItem}
             globalAudio={readerData?.audio}
@@ -186,21 +367,31 @@ const ReaderScreen = ({ route }) => {
             currentLanguage={currentLanguage}
             showMeanings={showMeanings}
             meaningLanguage={meaningLanguage}
+            highlight={highlight}
+            blockIndex={index}
+            onLineLayout={handleLineLayout}
           />
         );
-      }
-
-      if (contentType === 'subheading') {
-        return (
+      } else if (contentType === 'subheading') {
+        content = (
           <ReaderSubheading
             title={contentItem.title}
             fontFamily={fontFamily}
             font={font}
+            highlight={highlight}
           />
         );
       }
 
-      return null;
+      return (
+        <View
+          onLayout={event => {
+            blockLayoutsRef.current[index] = event.nativeEvent.layout.y;
+          }}
+        >
+          {content}
+        </View>
+      );
     },
     [
       readerData?.fonts,
@@ -209,12 +400,43 @@ const ReaderScreen = ({ route }) => {
       font,
       showMeanings,
       meaningLanguage,
+      highlightByBlock,
+      handleLineLayout,
     ],
   );
 
+  const matchCount = !debouncedQuery
+    ? ''
+    : matches.length
+    ? `${safeActiveMatchIndex + 1}/${matches.length}`
+    : '0';
+
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-      <AppBar title={displayTitle} rightIcons={rightIcons} />
+      <AppBar
+        title={displayTitle}
+        rightIcons={searchOpen ? searchHeaderIcons : rightIcons}
+        onBackPress={searchOpen ? closeSearch : undefined}
+        titleNode={
+          searchOpen ? (
+            <View style={styles.searchHeader}>
+              <SearchBar
+                placeholder="Search in English"
+                value={searchValue}
+                onChangeText={setSearchValue}
+                onClear={() => setSearchValue('')}
+                autoFocus
+                returnKeyType="search"
+                onSubmitEditing={() => jumpMatch(1)}
+                style={styles.searchBar}
+              />
+              {matchCount ? (
+                <MyText style={styles.searchCount}>{matchCount}</MyText>
+              ) : null}
+            </View>
+          ) : undefined
+        }
+      />
 
       <View style={styles.readingColumn}>
         <ReaderAudioButton
@@ -234,6 +456,13 @@ const ReaderScreen = ({ route }) => {
         />
 
         <ContentStatus state={state} />
+        {searchOpen && debouncedQuery.trim() && matches.length === 0 && (
+          <View style={styles.noMatches}>
+            <MyText style={[styles.noMatchesText, { color: theme.colors.onSurfaceVariant }]}>
+              No matches found
+            </MyText>
+          </View>
+        )}
         <FlatList
           ref={listRef}
           data={readerData?.content}
@@ -246,6 +475,8 @@ const ReaderScreen = ({ route }) => {
           windowSize={5}
           onScroll={handleScroll}
           scrollEventThrottle={16}
+          onScrollToIndexFailed={onScrollToIndexFailed}
+          keyboardShouldPersistTaps="handled"
           maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
           key={item.dataUrl}
           ListEmptyComponent={
@@ -330,6 +561,30 @@ const ReaderScreen = ({ route }) => {
 
 const styles = StyleSheet.create({
   readingColumn: { flex: 1, width: '100%', maxWidth: 800, alignSelf: 'center' },
+  searchHeader: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  searchBar: {
+    flex: 1,
+    marginVertical: 0,
+    paddingVertical: 2,
+  },
+  searchCount: {
+    fontSize: 13,
+    marginLeft: 8,
+    marginBottom: 0,
+  },
+  noMatches: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  noMatchesText: {
+    fontSize: 14,
+    marginBottom: 0,
+  },
 });
 
 export default ReaderScreen;
