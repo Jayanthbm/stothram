@@ -42,7 +42,9 @@ const MyText = ({
   const computedStyle = [
     ...cleanedStyles,
     !userPassedColor ? { color: theme.colors.onSurface } : null,
-    shouldApplyFont && !userPassedFontFamily ? { fontFamily } : null,
+    !userPassedFontFamily
+      ? { fontFamily: shouldApplyFont ? fontFamily : 'NotoSans' }
+      : null,
     !userPassedMarginBottom ? { marginBottom: shouldApplyFont ? 4 : 0 } : null,
   ];
 

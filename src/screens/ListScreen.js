@@ -106,7 +106,6 @@ const ListScreen = ({ route }) => {
             fontSize: 18,
             fontWeight: '600',
             textOverflow: 'ellipsis',
-            fontFamily: 'NotoSerif',
           }}
         />
       ) : (
@@ -261,7 +260,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     textOverflow: 'ellipsis',
-    fontFamily: 'NotoSerif',
   },
   searchWrapper: {
     marginHorizontal: 10,

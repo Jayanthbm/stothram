@@ -34,7 +34,9 @@ const ReaderSubheading = memo(({ title, fontFamily, font, highlight }) => {
           fontWeight: '500',
         }}
       >
-        {title?.replace(/\u093a/g, '\u0951')}
+        {title
+          ?.replace(/\u093a/g, '\u0951')
+          .replace(/([\u0c80-\u0cff\u0951\u0952\u1cda]):/g, '$1\u0c83')}
       </MyText>
     </Card>
   );
