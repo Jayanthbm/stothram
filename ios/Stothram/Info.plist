@@ -58,10 +58,7 @@
 	<array>
 		<string>MaterialDesignIcons.ttf</string>
 		<string>NotoSerif.ttf</string>
-		<string>brhknde.ttf</string>
 		<string>NotoSans.ttf</string>
-		<string>NudiParijathaBold.ttf</string>
-		<string>NP.ttf</string>
 		<string>NPB.ttf</string>
 	</array>
 	<key>RCTUseAssetCatalog</key>

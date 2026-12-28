@@ -10,8 +10,6 @@
 		00E356F31AD99517003FC87E /* StothramTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* StothramTests.m */; };
 		10D0BDA52E184FB2A8E09994 /* NotoSerif.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F687FA07ECF84266AD8C1B94 /* NotoSerif.ttf */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		1EBBC16ACF8B4BBC93AC0786 /* NP.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D38A5589A69B4B2F8207152B /* NP.ttf */; };
-		3328F9FC0D7F4775A918DF0D /* brhknde.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0741514BDDDF4820AAEB62DD /* brhknde.ttf */; };
 		494CDF12F3CAE984F6476E50 /* libPods-Stothram.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B0E91812F517715C7131D4AD /* libPods-Stothram.a */; };
 		5F1A2B3C4D5E6F708192A3B6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1A2B3C4D5E6F708192A3B4 /* AppDelegate.swift */; };
 		5F1A2B3C4D5E6F708192A3B7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1A2B3C4D5E6F708192A3B5 /* SceneDelegate.swift */; };
@@ -20,11 +18,8 @@
 		6BB5ACAC603BC03011B8F2AC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F0BBF32C4F826C13F3E99B9F /* PrivacyInfo.xcprivacy */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		BDCC506F85DF49829B1A7DE3 /* NotoSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E1CD968648764D3587573149 /* NotoSans.ttf */; };
-		E0624068D0F64EBCBFB09399 /* NudiParijathaBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */; };
 		E2BC7E43E57758799A24E442 /* libPods-Stothram-StothramTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A4431FC488B5C4D9D119478C /* libPods-Stothram-StothramTests.a */; };
 		E45B352095384AB298A70831 /* NPB.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9A5303159D6F4385851DA769 /* NPB.ttf */; };
-		E8D825607D3440C0A097D50E /* NudiParijathaBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */; };
-		F8DE0FAD0A0B4D0B9DEFE3BB /* NP.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D38A5589A69B4B2F8207152B /* NP.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -41,12 +36,10 @@
 		00E356EE1AD99517003FC87E /* StothramTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StothramTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* StothramTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StothramTests.m; sourceTree = "<group>"; };
-		0741514BDDDF4820AAEB62DD /* brhknde.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = brhknde.ttf; path = ../src/assets/fonts/brhknde.ttf; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Stothram.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Stothram.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Stothram/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Stothram/Info.plist; sourceTree = "<group>"; };
 		1E04EA41C333EBC15A965C91 /* Pods-Stothram.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram.release.xcconfig"; path = "Target Support Files/Pods-Stothram/Pods-Stothram.release.xcconfig"; sourceTree = "<group>"; };
-		3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NudiParijathaBold.ttf; path = ../src/assets/fonts/NudiParijathaBold.ttf; sourceTree = "<group>"; };
 		4AB3AE7ADF587C8EFBAD6872 /* Pods-Stothram-StothramTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram-StothramTests.release.xcconfig"; path = "Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests.release.xcconfig"; sourceTree = "<group>"; };
 		4C93F882F77E327F815DD17F /* Pods-Stothram-StothramTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Stothram-StothramTests.debug.xcconfig"; path = "Target Support Files/Pods-Stothram-StothramTests/Pods-Stothram-StothramTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5F1A2B3C4D5E6F708192A3B4 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Stothram/AppDelegate.swift; sourceTree = "<group>"; };
@@ -56,7 +49,6 @@
 		9A5303159D6F4385851DA769 /* NPB.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NPB.ttf; path = ../src/assets/fonts/NPB.ttf; sourceTree = "<group>"; };
 		A4431FC488B5C4D9D119478C /* libPods-Stothram-StothramTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Stothram-StothramTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0E91812F517715C7131D4AD /* libPods-Stothram.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Stothram.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D38A5589A69B4B2F8207152B /* NP.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NP.ttf; path = ../src/assets/fonts/NP.ttf; sourceTree = "<group>"; };
 		E1CD968648764D3587573149 /* NotoSans.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NotoSans.ttf; path = ../src/assets/fonts/NotoSans.ttf; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F0BBF32C4F826C13F3E99B9F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Stothram/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -120,10 +112,7 @@
 			isa = PBXGroup;
 			children = (
 				F687FA07ECF84266AD8C1B94 /* NotoSerif.ttf */,
-				0741514BDDDF4820AAEB62DD /* brhknde.ttf */,
 				E1CD968648764D3587573149 /* NotoSans.ttf */,
-				3A23D3EC40784438A6250A5A /* NudiParijathaBold.ttf */,
-				D38A5589A69B4B2F8207152B /* NP.ttf */,
 				9A5303159D6F4385851DA769 /* NPB.ttf */,
 			);
 			name = Resources;
@@ -278,8 +267,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E0624068D0F64EBCBFB09399 /* NudiParijathaBold.ttf in Resources */,
-				1EBBC16ACF8B4BBC93AC0786 /* NP.ttf in Resources */,
 				69CF62E8EA594777A968FBD4 /* NPB.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -291,11 +278,8 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				10D0BDA52E184FB2A8E09994 /* NotoSerif.ttf in Resources */,
-				3328F9FC0D7F4775A918DF0D /* brhknde.ttf in Resources */,
 				BDCC506F85DF49829B1A7DE3 /* NotoSans.ttf in Resources */,
-				E8D825607D3440C0A097D50E /* NudiParijathaBold.ttf in Resources */,
 				6BB5ACAC603BC03011B8F2AC /* PrivacyInfo.xcprivacy in Resources */,
-				F8DE0FAD0A0B4D0B9DEFE3BB /* NP.ttf in Resources */,
 				E45B352095384AB298A70831 /* NPB.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -28,9 +28,8 @@ const ReaderParagraph = memo(
     onLineLayout,
   }) => {
     const { theme } = useTheme();
-    const lineGap = fontFamily === 'brhknde' ? 17 : 14;
-    const fontSize =
-      fontFamily === 'brhknde' ? parseInt(font, 10) + 2 : parseInt(font, 10);
+    const lineGap = 14;
+    const fontSize = parseInt(font, 10);
 
     // Determine lines to display based on current selected language
     const primaryText = item.text || item.lines || [];
