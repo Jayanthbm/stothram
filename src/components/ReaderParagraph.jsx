@@ -115,7 +115,7 @@ const ReaderParagraph = memo(
                   fontSize: fontSize,
                 }}
               >
-                {line}
+                {line.replace(/\u093a/g, '\u0951')}
               </MyText>
               {meaningForLine ? (
                 <ReaderMeaning line={meaningForLine} font={font} />
