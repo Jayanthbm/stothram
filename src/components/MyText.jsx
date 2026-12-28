@@ -13,7 +13,7 @@ const MyText = ({
   style,
   numberOfLines = 1,
   ellipsizeMode = 'tail',
-  fontFamily = 'NotoSerif',
+  fontFamily = 'NPB',
   children,
 }) => {
   const { theme } = useTheme();
